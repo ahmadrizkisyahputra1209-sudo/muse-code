@@ -23,7 +23,7 @@ async function chunk(a,b,outDir){
   const {browser,page}=await openPage();
   for(let f=a;f<b;f++){
     await page.evaluate(t=>window.renderFrame(t),f/FPS);
-    await page.screenshot({path:join(outDir,`frame-${String(f).padStart(5,'0')}.jpg`),type:'jpeg',quality:90});
+    await page.screenshot({path:join(outDir,`frame-${String(f).padStart(5,'0')}.jpg`),type:'jpeg',quality:86});
     if(f%300===0)console.log(`chunk ${a}-${b} at ${f}`);
   }
   await browser.close();
