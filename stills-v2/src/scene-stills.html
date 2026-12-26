@@ -242,7 +242,7 @@ box(angkot,3.34,.92,1.56,biruMuda,-.04,1.88,0);               // kabin atas
 box(angkot,3.52,.14,1.7,mat(0xe8f2fb),-.04,2.4,0);            // atap putih
 box(angkot,3.52,.1,1.68,mat(0xffd23f),0,1.42,0,{inkOp:.35});  // strip kuning
 // kaca samping (sisi kamera +z): jendela penumpang + pintu geser terbuka
-const kacaMat=mat(0x9fd8ef,{transparent:true,opacity:.82});
+const kacaMat=mat(0x2c4a72,{transparent:true,opacity:.92});
 [-1.28,-.42].forEach(x=>{box(angkot,.74,.66,.05,mat(0xe8f2fb),x,1.92,.8);
  box(angkot,.62,.55,.055,kacaMat,x,1.92,.805,{inkOp:.6});});
 box(angkot,.86,1.62,.06,mat(0x10182e),.62,1.42,.8,{inkOp:.7}); // lubang pintu gelap
@@ -502,12 +502,12 @@ box(interior,.66,.3,.065,matTex(texClock),.95,1.18,1.94,{inkOp:.6});
 // spion tengah + wajah ibu di pantulan
 cyl(interior,.03,.03,.4,mat(0x3a3f47),0,3.05,1.55,{rx:.5});
 box(interior,1.5,.62,.09,mat(0x222228),0,2.78,1.62,{inkOp:.7});
-box(interior,1.38,.5,.1,mat(0x8fb8d8),0,2.78,1.62,{inkOp:.5});
+box(interior,1.38,.5,.1,mat(0x46688e),0,2.78,1.62,{inkOp:.5});
 const ibuSpion=makeChar('ibu');interior.attach(ibuSpion.mesh);
-ibuSpion.mesh.position.set(.18,2.72,1.7);ibuSpion.mesh.scale.setScalar(.34);
+ibuSpion.mesh.position.set(.22,2.6,1.7);ibuSpion.mesh.scale.setScalar(.27);
 ibuSpion.shadow.visible=false;
 // HP retak foreground kanan di jok/dashboard edge, foto RS terbaca
-const hpGroup=new THREE.Group();hpGroup.position.set(1.28,.98,1.62);
+const hpGroup=new THREE.Group();hpGroup.position.set(.92,1.02,1.55);
 hpGroup.rotation.set(-.32,-.24,.1);interior.add(hpGroup);
 box(hpGroup,.78,1.38,.07,mat(0x16161e),0,0,0,{inkOp:.8});
 const hpScreen=box(hpGroup,.68,1.26,.075,new THREE.MeshBasicMaterial({map:texHP}),0,0,.012,{ink:false,cast:false});
@@ -523,28 +523,28 @@ window.renderShot=function(n){
  rain.visible=n!==3;
  if(n===1){ // Dimas + angkot gang malam, hook jam
   world.visible=true;interior.visible=false;
-  camera.position.set(-.4,1.72,6.4);camera.lookAt(.1,1.32,-.6);
-  place(dimas,-1.32,.94,1.05,1.06,.1);
+  camera.position.set(-.2,1.78,7.9);camera.lookAt(.15,1.3,-.6);
+  place(dimas,-1.18,.98,1.35,1.08,.1);
   drawChar(dimas,{expr:'senyum',armL:[112*D,-18*D],armR:[40*D,-78*D],
    headTilt:.05,lookX:5,mouthO:.55});
-  place(ibu,2.05,.86,-1.05,.94,-.08); // ibu jauh di bekas halte
+  place(ibu,2.15,.9,.35,.96,-.08); // ibu jauh di bekas halte
   drawChar(ibu,{expr:'datar',armL:[108*D,-16*D],armR:[72*D,-20*D],headTilt:.02});
   subEl.innerHTML='Sepi amat... satu putaran lagi, <span class="act">pulang.</span>';
  }else if(n===2){ // ibu naik dari bekas halte
   world.visible=true;interior.visible=false;
-  camera.position.set(.55,1.66,5.6);camera.lookAt(.35,1.28,-.5);
-  place(ibu,1.28,1.0,.72,1.08,-.06);
+  camera.position.set(.1,1.72,7.4);camera.lookAt(.15,1.28,-.5);
+  place(ibu,1.05,1.02,1.45,1.1,-.06);
   drawChar(ibu,{expr:'datar',armL:[96*D,-44*D],armR:[34*D,-66*D],
    headTilt:.03,lookX:-4,mouthO:.4,uang:true,hp:true});
-  place(dimas,-1.45,.94,.95,1.02,.14);
+  place(dimas,-1.5,.98,1.3,1.04,.14);
   drawChar(dimas,{expr:'bingung',armL:[108*D,-20*D],armR:[-64*D,-30*D],
    headTilt:-.06,lookX:6,mouthO:.5});
   subEl.innerHTML='Lah, halte-nya kan <span class="act">udah—</span>';
  }else{ // interior spion cliffhanger + HP
   world.visible=false;interior.visible=true;
-  camera.position.set(0,1.78,4.35);camera.lookAt(0,1.5,.4);
+  camera.position.set(0,1.92,6.3);camera.lookAt(0,1.42,.3);
   interior.add(dimas.mesh);interior.add(dimas.shadow);
-  dimas.mesh.position.set(-1.18,1.06,1.15);dimas.mesh.scale.setScalar(1.02);
+  dimas.mesh.position.set(-1.02,1.02,1.3);dimas.mesh.scale.setScalar(.98);
   dimas.mesh.rotation.y=.12;dimas.shadow.visible=false;
   drawChar(dimas,{expr:'takut',armL:[66*D,-58*D],armR:[52*D,-72*D],
    headTilt:-.08,headX:8,lookX:6});
