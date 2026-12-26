@@ -1,1 +1,1 @@
-{"name":"angkot-terakhir","private":true,"type":"module","dependencies":{"puppeteer-core":"23.11.1"}}
+{"dependencies":{"puppeteer-core":"23.11.1","three":"0.158.0"},"name":"angkot-part1-v2","private":true,"type":"module"}
