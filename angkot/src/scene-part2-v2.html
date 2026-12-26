@@ -22,36 +22,32 @@ canvas{display:block}
 </head><body>
 <div id="grade"></div><div id="sweep"></div><div id="vig"></div><div id="grain"></div><div id="sub"></div><div id="part2">Part 3 — Penumpang Terakhir</div><div id="fade"></div><div id="black"></div>
 <script>
-// ===== Part2 V2 Angkot Terakhir 23.59 — dialog santai menyamber, kamera push-in + FOV punch reveal, parallax hujan =====
+// ===== Part2 V2 Angkot Terakhir 23.59 — NARATOR-fokus dialog minim, sinematik glide/aerial/close-up properti, FOV punch reveal =====
 // INTEGRATOR: DUR/TIMING sudah audio final (timing-v2.json). Format baris:
 // {spk:'D'|'I', text:'...', start:detik, end:detik}. TIMING kosong = DEMO_TIMING pratinjau.
-const DUR=94.026; // audio final Part2 V2 (timing-part2-v2.json, cliff 5dtk)
+const DUR=77.618; // audio narator Part2 V2 (timing-part2-v2.json, cliff 5dtk)
 const TIMING=[
- {spk:'D',text:"Setoran masih kurang dikit... ya udah, satu putaran lagi.",start:0.4,end:4.601},
- {spk:'D',text:"Semalem itu... ah, paling orang iseng. Iya kan?",start:5.151,end:9.481},
- {spk:'O',text:"Masih ada yang nunggu.",start:9.301,end:10.622},
- {spk:'D',text:"Eh— iya Pak, naik aja. Pelan-pelan, licin soalnya.",start:10.972,end:15.322},
- {spk:'O',text:"Hujannya awet ya, malam ini.",start:15.822,end:18.309},
- {spk:'D',text:"Iya Pak, nggak reda-reda. Bapak turun di mana?",start:18.609,end:21.83},
- {spk:'O',text:"Jalan Kenanga tiga.",start:22.25,end:24.261},
- {spk:'D',text:"Kenanga tiga... lagi? Eh, iya, bisa kok Pak.",start:24.861,end:28.619},
- {spk:'O',text:"Nih ongkosnya.",start:28.999,end:30.209},
- {spk:'D',text:"Loh... uang lama lagi ini.",start:30.759,end:32.821},
- {spk:'O',text:"Laku. Di sini masih laku.",start:33.151,end:35.2},
- {spk:'D',text:"Bapak sering naik trayek ini ya? Kok kayak udah hafal.",start:35.68,end:39.36},
- {spk:'O',text:"Dulu. Hampir tiap malam.",start:40.06,end:42.472},
- {spk:'D',text:"Hehe, aku juga udah capek banget ini Pak, pengennya sih—",start:42.872,end:47.11},
- {spk:'O',text:"Kopi sachetmu masih di laci itu, kan?",start:46.93,end:50.164},
- {spk:'D',text:"Lah? Bapak tahu dari mana soal kopi—",start:50.444,end:53.039},
- {spk:'O',text:"Kamu kalau gugup ngetuk setir. Tiga kali. Selalu tiga kali.",start:53.689,end:58.484},
- {spk:'D',text:"Bentar bentar... muka Bapak kok... kok mirip—",start:59.284,end:62.809},
- {spk:'O',text:"Besok jangan ambil trayek ini.",start:63.709,end:66.509},
- {spk:'D',text:"Kenapa emangnya? Besok aku kan—",start:66.829,end:69.692},
- {spk:'O',text:"Kalau kamu berhenti jam segini lagi... kamu nggak pulang.",start:70.272,end:73.967},
- {spk:'O',text:"Udah sampai.",start:74.817,end:75.763},
- {spk:'D',text:"Iya Pak, bentar— loh?! Pak?",start:76.213,end:79.298},
- {spk:'D',text:"Pintunya belum kebuka... lagi.",start:80.048,end:82.701},
- {spk:'D',text:"Ini kunci... ini kan kunci angkotku?",start:85.701,end:89.026}];
+ {spk:'N',text:"Besok malamnya, Dimas tetap ambil trayek terakhir.",start:0.4,end:3.641},
+ {spk:'N',text:"Setorannya belum nutup, mau gimana lagi.",start:3.961,end:6.961},
+ {spk:'N',text:"Jam sebelas lima puluh sembilan, di bekas halte yang sama... ada penumpang lagi.",start:7.511,end:12.778},
+ {spk:'N',text:"Kali ini bapak-bapak.",start:13.228,end:14.804},
+ {spk:'N',text:"Wajahnya mirip Dimas, tapi jauh lebih tua.",start:15.304,end:18.55},
+ {spk:'N',text:"Tujuannya sama: Jalan Kenanga tiga.",start:18.97,end:21.719},
+ {spk:'N',text:"Ongkosnya sama: uang lama.",start:22.099,end:24.138},
+ {spk:'N',text:"Tapi yang bikin Dimas merinding, bapak itu tahu semuanya.",start:24.738,end:28.175},
+ {spk:'N',text:"Kopi sachet di laci.",start:28.725,end:30.56},
+ {spk:'N',text:"Kebiasaan Dimas ngetuk setir tiga kali kalau gugup.",start:30.96,end:34.906},
+ {spk:'N',text:"Terus bapak itu ngomong pelan:",start:35.406,end:37.635},
+ {spk:'O',text:"Besok jangan ambil trayek ini.",start:38.285,end:41.13},
+ {spk:'N',text:"Kalau berhenti jam segini lagi, Dimas nggak akan pulang.",start:41.83,end:45.336},
+ {spk:'N',text:"Pas sampai kuburan, bangkunya kosong lagi.",start:46.186,end:49.021},
+ {spk:'N',text:"Pintu belum kebuka.",start:49.471,end:51.066},
+ {spk:'N',text:"Yang tertinggal cuma kunci angkot duplikat, berkarat.",start:51.716,end:55.39},
+ {spk:'D',text:"Ini kunci... ini kan kunci angkotku?",start:56.24,end:59.464},
+ {spk:'N',text:"HP di dashboard nyala lagi.",start:60.364,end:62.615},
+ {spk:'N',text:"Dan di spion... bapak itu masih duduk.",start:63.365,end:66.458},
+ {spk:'N',text:"Jamnya berubah.",start:67.258,end:68.685},
+ {spk:'N',text:"Untuk pertama kalinya: jam dua belas tepat.",start:69.235,end:72.618}];
 // ===== Still gate v2 Angkot Terakhir 23.59 — gaya bean-head v5 =====
 // Dunia 3D toon gang malam + rig bean-head canvas billboard proporsi v5
 // (kepala besar ellipse, outline tebal #4a2430, badan kapsul, shading lembut).
@@ -912,7 +908,7 @@ function updateAmbience(t,mode){
  posterIn.rotation.z=.05+Math.sin(t*5.1+1)*.01;
  kertas.rotation.z=.06+Math.sin(t*4.2)*.05;
  // asap knalpot (posisi dunia dari knalpot angkot)
- const moving=(t<1.6||(t>B.interior&&t<L(22).start))?1:.45;
+ const moving=(t<1.6||(t>B.interior&&t<L(13).start+1.4))?1:.45;
  asap.forEach(o=>{const u=((t*.5+o.ph)%1);
   o.s.position.set(angkot.position.x-1.95-u*1.15, .3+u*.85+Math.sin(u*9+o.ph*7)*.08,
    angkot.position.z+.62+u*.3);
@@ -940,9 +936,9 @@ function updateAmbience(t,mode){
 
 
 // ===== TIMELINE Part1-v2 (beat approx; integrator sesuaikan ke TIMING audio) =====
-const L=i=>TIMING[i]; // 0 d01 .. 24 d25
-const B={hook:L(1).start,naik:L(4).start,kenanga:L(12).start,interior:L(21).start,
- kubIn:L(23).start,hp:L(23).end,foto:L(24).start,spion:L(24).end,hitam:DUR-1.2};
+const L=i=>TIMING[i]; // 0 n01 .. 11 o12 dialog .. 16 d17 dialog .. 20 n21
+const B={hook:L(2).start,naik:L(4).start,kenanga:L(7).start,interior:L(13).start,
+ kubIn:L(14).start,hp:L(15).start,foto:L(16).start,spion:L(18).start,hitam:DUR-1.2};
 const BEATS={HOOK:[0,B.hook],NAIK:[B.hook,B.naik],KENANGA_UANG:[B.naik,B.kenanga],
  INTERIOR:[B.kenanga,B.interior],KUBURAN:[B.interior,B.hp],HP_JOK:[B.hp,B.foto],
  FOTO_RS:[B.foto,B.spion],SPION_AKHIR:[B.spion,B.hitam],HITAM:[B.hitam,DUR]};
@@ -1007,7 +1003,7 @@ function updateSubtitle(t,top,size){
  // subtitle pop halus: skala membesar di awal baris lalu settle (tanpa lompat)
  if(l){const pu=seg(t,l.start,l.start+.22);
   subEl.style.transform=`scale(${1+.09*Math.sin(pu*Math.PI)})`;}
- part2El.style.opacity=t>=B.spion+1.43&&t<B.hitam?clamp((t-B.spion-1.43)/.8,0,1):0;
+ part2El.style.opacity=t>=L(20).start+1.2&&t<B.hitam?clamp((t-L(20).start-1.2)/.8,0,1):0;
  blackEl.style.opacity=t>=B.hitam?clamp((t-B.hitam)/.2,0,1):0;}
 // --- kedip, idle, reaksi pendengar ---
 function blink(t,off){const c=(t+off)%3.4;return c<.11?Math.sin(c/.11*Math.PI):0;}
@@ -1032,19 +1028,19 @@ function poseDimasRaw(t,beat){
  const gest=spk?Math.sin(t*7.5)*.16:0;
  let expr='senyum',armL=[112*D,-18*D],armR=[72*D,-24*D],tilt=.04,look=4,lean=0;
  if(beat==='HOOK'){armR=[44*D+Math.sin(t*5.2)*7*D,-72*D];tilt=.06+Math.sin(t*1.4)*.03;look=-3;}
- if(beat==='NAIK'){expr=t<L(2).end?'bingung':'senyum';
+ if(beat==='NAIK'){expr=t<L(3).start?'bingung':'senyum';
   armR=[-38*D+Math.sin(t*6)*14*D,-34*D];armL=[104*D,-26*D];tilt=-.05;look=7;}
- if(beat==='KENANGA_UANG'){expr=(t>L(6).start&&t<L(7).end)?'bingung':'senyum';
-  armL=[62*D,-58*D];armR=[54*D+gest,-66*D];look=t>L(8).start?-5:6;tilt=-.04;}
- if(beat==='INTERIOR'){expr=t>L(18).start?'takut':(t>L(14).start?'bingung':'senyum');
+ if(beat==='KENANGA_UANG'){expr=(t>L(4).start&&t<L(6).end)?'bingung':'senyum';
+  armL=[62*D,-58*D];armR=[54*D+gest,-66*D];look=t>L(6).start?-5:6;tilt=-.04;}
+ if(beat==='INTERIOR'){expr=t>L(11).start?'takut':(t>L(7).start?'bingung':'senyum');
   armL=[66*D,-58*D];armR=[52*D,-72*D];
-  const glance=(t%6)>4.4||t>L(18).start;look=glance?9:-4;tilt=glance?-.11:.03;
+  const glance=(t%6)>4.4||t>L(11).start;look=glance?9:-4;tilt=glance?-.11:.03;
   // anticipation besar: badan mundur + kepala naik sesaat sebelum reveal kopi/setir/muka
-  [L(14).start,L(16).start,L(17).start].forEach(rt=>{const au=pulse(t,rt-.38,rt+.34);
+  [L(8).start,L(9).start,L(11).start].forEach(rt=>{const au=pulse(t,rt-.38,rt+.34);
    lean-=.075*au;tilt-=.09*au;armR=[armR[0]-26*D*au,-72*D-18*D*au];});
-  const tap0=L(16).start+.3;
-  if(t>tap0&&t<L(16).end-.3)armR=[52*D+Math.sin((t-tap0)*13)*11*D*Math.exp(-(t-tap0)*.5),-72*D];} // ngetuk setir gugup
- if(beat==='KUBURAN'){expr=t<L(22).start?'senyum':(t<L(23).start?'bingung':'takut');
+  const tap0=L(9).start+.3;
+  if(t>tap0&&t<L(9).end-.3)armR=[52*D+Math.sin((t-tap0)*13)*11*D*Math.exp(-(t-tap0)*.5),-72*D];} // ngetuk setir gugup
+ if(beat==='KUBURAN'){expr=t<L(14).start?'bingung':'takut';
   armL=[104*D,-24*D];armR=[-72*D,-118*D];tilt=-.1;look=8;lean=.05;}
  if(beat==='HP_JOK'){expr='bingung';armL=[70*D,-50*D];armR=[58*D,-60*D];tilt=.08;look=7;lean=.07;}
  if(beat==='FOTO_RS'||beat==='SPION_AKHIR'){expr='takut';
@@ -1060,11 +1056,11 @@ function poseTuaRaw(t,beat){
  const gest=spk?Math.sin(t*5.4)*.07:0;
  let expr='datar',armL=[108*D,-16*D],armR=[72*D,-20*D],tilt=.02,look=-3,lean=0;
  if(beat==='NAIK'){armL=[96*D,-44*D];armR=[58*D,-96*D];lean=.06;}
- if(beat==='KENANGA_UANG'){const sodor=t>L(8).start-.28&&t<L(9).start+.07;
+ if(beat==='KENANGA_UANG'){const sodor=t>L(6).start-.28&&t<L(6).end+.4;
   armR=sodor?[172*D+gest,-28*D]:[76*D+gest,-26*D];armL=[100*D,-30*D];look=5;}
  if(beat==='INTERIOR'){tilt=.05+Math.sin(t*.8)*.03;look=2;
   armL=[104*D,-22*D];armR=[76*D,-26*D];
-  const tunjuk=(t>L(16).start&&t<L(16).end)||(t>L(18).start&&t<L(18).end)||(t>L(20).start&&t<L(20).end);
+  const tunjuk=(t>L(11).start&&t<L(11).end)||(t>L(12).start&&t<L(12).end);
   if(tunjuk)armR=[158*D+gest,-30*D];} // menunjuk Dimas saat bukti personal + peringatan
  if(beat==='SPION_AKHIR'){expr='datar';look=0;tilt=0;}
  if(react>.4&&!spk)tilt+=.04*react;
@@ -1098,7 +1094,7 @@ window.renderFrame=function(t){
  world.visible=ext;interior.visible=!ext;
  kuburan.visible=beat==='KUBURAN'&&ext;
  halte.visible=!(beat==='KUBURAN');
- setClock(t<2.9?'23.58':(t<B.spion+1.15?'23.59':'00.00')); // 00.00 pertama kali di cliffhanger
+ setClock(t<2.9?'23.58':(t<L(19).start+.7?'23.59':'00.00')); // 00.00 pertama kali di cliffhanger
  // angkot: masuk pelan di hook, getaran mesin, pintu geser, roda
  const masuk=ease(seg(t,0,1.7)),sampai=ease(seg(t,B.interior,B.interior+1.65));
  angkot.position.x=beat==='KUBURAN'?lerp(-1.75,-.55,sampai):lerp(-.85,.15,masuk);
@@ -1107,7 +1103,7 @@ window.renderFrame=function(t){
  const rodaPutar=(1-masuk)*2.2+(beat==='KUBURAN'?(1-sampai)*2.6:0);
  rodaList.forEach(r=>r.rotation.z=-rodaPutar);
  let pintuU=0;
- if(beat==='NAIK')pintuU=clamp(easeOutBack(seg(t,L(2).end+.08,L(3).start+.49)),0,1.04)*(1-easeIO(seg(t,L(3).end-.03,B.naik)));
+ if(beat==='NAIK')pintuU=clamp(easeOutBack(seg(t,L(3).start+.1,L(3).start+.9)),0,1.04)*(1-easeIO(seg(t,L(3).end-.03,B.naik)));
  pintu.position.x=lerp(.62,1.42,pintuU);
  // interior: getaran jalan + lampu plafon napas
  const jalanU=(beat==='INTERIOR'||beat==='KENANGA_UANG')?1:0;
@@ -1117,14 +1113,14 @@ window.renderFrame=function(t){
  spionGroup.rotation.z=Math.sin(t*2.0)*.014*jalanU+Math.sin(t*.9)*.006;
  // HP Ibu: masih di dashboard (kecil, mati) -> menyala notif baru di cliffhanger
  if(beat==='HP_JOK'||beat==='FOTO_RS'){
-  const u=easeIO(seg(t,B.hp+1.94,L(24).start+2.14)); // kunci terbaca dulu, HP zoom menyusul
+  const u=easeIO(seg(t,L(17).start-.4,L(17).end+.6)); // HP zoom saat narasi HP nyala
   hpGroup.position.set(lerp(1.28,.72,u),lerp(.98,1.48,u),lerp(1.95,1.18,u));
   hpGroup.scale.setScalar(lerp(.42,1.42,u));
   hpGroup.rotation.set(lerp(-.42,-.16,u),lerp(-.1,-.16,u),.05);
-  const on=seg(t,B.hp+1.0,B.hp+1.34);
+  const on=seg(t,L(17).start-.2,L(17).start+.25);
   hpOff.material.opacity=1-on;
   hpGlow.material.opacity=on*(.16+.07*Math.sin(t*5.2));
-  if(t>B.hp+1.0&&t<B.hp+1.84)hpGroup.position.x+=Math.sin(t*70)*.008; // getar di dashboard
+  if(t>L(17).start-.2&&t<L(17).start+.7)hpGroup.position.x+=Math.sin(t*70)*.008; // getar di dashboard
  }else if(beat==='SPION_AKHIR'||beat==='HITAM'){
   const u=easeIO(seg(t,B.spion,B.spion+1.03));
   hpGroup.position.set(lerp(.72,1.28,u),lerp(1.48,.98,u),lerp(1.18,1.95,u));
@@ -1135,51 +1131,51 @@ window.renderFrame=function(t){
   hpGroup.rotation.set(-.42,-.1,.05);hpOff.material.opacity=1;hpGlow.material.opacity=0;}
  hpGroup.visible=!ext;
  // kunci duplikat berkarat + uang lama baru di jok: muncul halus saat bangku kosong
- const kunciU=easeIO(seg(t,B.kubIn,B.kubIn+.92));
+ const kunciU=easeIO(seg(t,B.hp,B.hp+.92));
  kunciGroup.visible=!ext&&t>=B.kubIn;uangJok.visible=!ext&&t>=B.kubIn;
  kunciGroup.scale.setScalar(lerp(.7,1.95,kunciU));
  kunciGroup.position.y=lerp(.94,1.04,kunciU);
  uangJok.scale.setScalar(lerp(.6,1,kunciU));
  tasTua.visible=false; // tas penumpang tua = tas selempang di badan
  uangDash.visible=!ext; // uang lama Part 1 masih di dashboard
- const uangU=beat==='KENANGA_UANG'?ease(seg(t,L(9).start,L(10).start)):0;
+ const uangU=beat==='KENANGA_UANG'?ease(seg(t,L(6).start,L(6).end)):0;
  uangDash.scale.setScalar(1+uangU*.25);
  // --- tokoh + kamera per beat ---
  let subTop='80%',subSize=72;
  if(beat==='HOOK'){
-  camPose(t,[[0,-.7,2.05,10.4,0,1.35,-.6],[B.hook,.35,1.76,7.9,.1,1.3,-.6]]);
+  camPose(t,[[0,-2.7,4.7,11.6,0,1.15,-.6],[B.hook,-.35,2.15,8.55,.05,1.3,-.6]]); // aerial glide turun
   const bob=Math.sin(t*1.9)*.02;
   setChar(dimas,world,-1.18,.98+bob,1.35,1.08,.1);
   drawCached(dimas,poseDimas(t));
   setChar(tua,world,1.72,.96+Math.sin(t*1.5+1)*.012,1.15,1.06,-.08);
   drawCached(tua,poseTua(t));
  }else if(beat==='NAIK'){
-  camPose(t,[[B.hook,.35,1.76,7.9,.1,1.3,-.6],[L(3).start,.5,1.7,7.35,.25,1.28,-.4],[B.naik,.2,1.8,8.3,.1,1.3,-.5]]);
+  camPose(t,[[B.hook,-.35,2.15,8.55,.05,1.3,-.6],[L(3).start,.55,1.7,7.25,.3,1.28,-.4],[B.naik,.15,1.85,8.2,.1,1.3,-.5]]);
   setChar(dimas,world,-1.24,.98+Math.sin(t*1.9)*.02,1.32,1.05,.14);
   drawCached(dimas,poseDimas(t));
-  const walk=easeIO(seg(t,L(3).start+.29,B.naik-.73)),step=Math.abs(Math.sin(t*6.4))*.06*(walk>0&&walk<1?1:0);
-  const masukPintu=easeIO(seg(t,B.naik-.73,B.naik));
+  const walk=easeIO(seg(t,L(3).start+.15,L(3).end+.2)),step=Math.abs(Math.sin(t*6.4))*.06*(walk>0&&walk<1?1:0);
+  const masukPintu=easeIO(seg(t,L(3).end+.2,B.naik));
   setChar(tua,world,lerp(1.72,.78,walk),.96+step+masukPintu*.22,lerp(1.15,.72,walk),
    lerp(1.06,.88,masukPintu),-.08);
   const p=poseTua(t);
   if(walk>0&&walk<1){p.armL=[96*D+Math.sin(t*6.4)*16*D,-40*D];
    p.armR=[58*D-Math.sin(t*6.4)*14*D,-80*D];p.lean=.07+Math.sin(t*6.4)*.03;}
-  p.uang=t>B.naik-1.23;p.hp=false;p.uangA=seg(t,B.naik-1.23,B.naik-.73);
+  p.uang=t>L(3).end-.4;p.hp=false;p.uangA=seg(t,L(3).end-.4,L(3).end+.1);
   drawCached(tua,p);
   if(masukPintu>=1)hideChar(tua);
  }else if(beat==='KENANGA_UANG'){
-  camPose(t,[[B.naik,-.25,2.0,5.7,0,1.5,.1],[L(6).start,.18,1.88,4.7,.1,1.45,0],
-   [L(9).start,-.3,1.68,3.85,-.2,1.22,.6],[B.kenanga,-.12,1.86,4.55,0,1.45,.2]]);
+  camPose(t,[[B.naik,-.3,2.05,5.8,0,1.5,.1],[L(5).start,.2,1.9,4.7,.1,1.45,0],
+   [L(6).start,-.35,1.65,3.8,-.2,1.2,.6],[B.kenanga,-.12,1.86,4.55,0,1.45,.2]]); // close-up uang lama
   subTop='83%';subSize=66;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
-  const pd=poseDimas(t);pd.uang=t>=L(9).start&&t<L(11).start-.32;pd.uangA=seg(t,L(9).start,L(9).start+.5)*(1-seg(t,L(11).start-.82,L(11).start-.32));drawCached(dimas,pd);
+  const pd=poseDimas(t);pd.uang=t>=L(6).start&&t<L(7).start;pd.uangA=seg(t,L(6).start,L(6).start+.5)*(1-seg(t,L(6).end,L(7).start));drawCached(dimas,pd);
   setChar(tua,interior,.72,1.22+Math.sin(t*1.5+1)*.012,-1.0,.95,-.06);
-  const pi=poseTua(t);pi.uang=t>=L(8).start&&t<L(9).start;pi.uangA=seg(t,L(8).start,L(8).start+.5)*(1-seg(t,L(9).start-.3,L(9).start));pi.hp=false;drawCached(tua,pi);
+  const pi=poseTua(t);pi.uang=t>=L(6).start-.3&&t<L(6).end+.3;pi.uangA=seg(t,L(6).start-.3,L(6).start+.2)*(1-seg(t,L(6).end,L(6).end+.3));pi.hp=false;drawCached(tua,pi);
   tuaFace.visible=false;
  }else if(beat==='INTERIOR'){
-  camPose(t,[[B.kenanga,-.18,2.02,5.4,0,1.55,.2],[L(14).start,.28,1.92,4.55,.15,1.5,.35],
-   [L(16).start,-.22,1.86,4.35,-.15,1.45,.4],[L(17).start,.12,1.88,4.15,.05,1.58,.3],
-   [L(18).start,.05,1.9,4.3,0,1.6,.3],[B.interior,0,1.95,4.75,0,1.55,.2]]);
+  camPose(t,[[B.kenanga,-.18,2.02,5.4,0,1.55,.2],[L(8).start,.3,1.9,4.4,.2,1.45,.4],
+   [L(9).start,-.3,1.84,4.2,-.2,1.4,.45],[L(11).start,.1,1.88,4.05,.05,1.58,.3],
+   [B.interior,0,1.95,4.75,0,1.55,.2]]); // kopi -> setir -> muka tua dialog
   subTop='83%';subSize=66;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
   drawCached(dimas,poseDimas(t));
@@ -1188,7 +1184,7 @@ window.renderFrame=function(t){
   tuaFace.visible=true; // tua juga terbaca di spion
   drawCached(tuaSpion,poseTua(t));tuaFaceTex.needsUpdate=true;
  }else if(beat==='KUBURAN'&&ext){
-  camPose(t,[[B.interior,-.7,1.95,9.8,0,1.35,-.8],[L(22).start,.15,1.8,8.55,.15,1.32,-.6],[B.kubIn,.25,1.74,8.1,.2,1.3,-.5]]);
+  camPose(t,[[B.interior,-1.9,3.5,11.2,0,1.15,-.8],[L(13).end,.15,1.82,8.6,.15,1.32,-.6],[B.kubIn,.25,1.74,8.1,.2,1.3,-.5]]); // aerial kuburan
   setChar(dimas,world,-1.32,.98+Math.sin(t*1.9)*.018,1.45,1.06,.3);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);
@@ -1199,20 +1195,19 @@ window.renderFrame=function(t){
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false; // spion kosong
  }else if(beat==='HP_JOK'){
-  camPose(t,[[B.hp,-.12,1.97,5.75,.15,1.45,-.2],[B.hp+1.44,.05,1.9,5.05,.3,1.38,-.2],
-   [B.foto,.2,1.82,4.5,.42,1.34,0]]);
+  camPose(t,[[B.hp,-.05,1.92,5.2,.2,1.4,-.2],[B.foto,.28,1.76,4.15,.45,1.3,-.1]]); // close-up kunci berkarat
   subTop='85%';subSize=60;
   setChar(dimas,interior,-.8,1.02+Math.sin(t*1.7)*.012,1.25,1.0,.18);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false;
  }else if(beat==='FOTO_RS'){
-  camPose(t,[[B.foto,.2,1.82,4.5,.42,1.34,0],[B.spion,.34,1.74,3.9,.48,1.34,.15]]);
+  camPose(t,[[B.foto,.28,1.76,4.15,.45,1.3,-.1],[L(17).start,.2,1.82,4.5,.42,1.34,0],[B.spion,.34,1.74,3.9,.48,1.34,.15]]);
   subTop='87%';subSize=56; // bawah aman, tidak menutup HP/foto/notifikasi
   setChar(dimas,interior,-.78,1.0,1.28,.98,.16);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false;
  }else if(beat==='SPION_AKHIR'){
-  camPose(t,[[B.spion,0,2.0,5.3,0,1.72,.6],[B.hitam,.1,2.18,3.95,.05,2.08,1.0]]);
+  camPose(t,[[B.spion,0,2.0,5.3,0,1.72,.6],[L(19).start,.06,2.12,4.4,.05,2.0,.95],[B.hitam,.1,2.2,3.8,.05,2.1,1.05]]); // push spion+jam
   subTop='85%';subSize=60;
   setChar(dimas,interior,-.72,1.02,1.22,1.05,.1);
   drawCached(dimas,poseDimas(t));
@@ -1227,11 +1222,11 @@ window.renderFrame=function(t){
   fadeU=Math.max(fadeU,1-Math.abs(t-bd)/.24);});
  fadeEl.style.opacity=clamp(fadeU,0,1)*.94;
  // FOV punch reveal: kopi, setir, muka, kunci, spion, jam 00.00 (smooth pulse)
- let punch=0;[L(14).start,L(16).start,L(17).start,B.kubIn+.4,B.foto,B.spion+.35,B.spion+1.15]
+ let punch=0;[L(8).start,L(9).start,L(11).start,B.hp+.3,B.foto,L(17).start,B.spion+.3,L(19).start+.7]
   .forEach(rt=>{punch=Math.max(punch,pulse(t,rt-.12,rt+.85));});
- camera.fov=56-7.5*punch-2.2*seg(t,L(17).start,B.interior);camera.updateProjectionMatrix();
+ camera.fov=56-7.5*punch-2.2*seg(t,L(11).start,B.interior);camera.updateProjectionMatrix();
  // grade dingin menguat sejak reveal kopi, puncak cliffhanger
- const cold=Math.max(seg(t,L(14).start,L(18).start)*.55,seg(t,B.spion,B.hitam));
+ const cold=Math.max(seg(t,L(7).start,L(11).start)*.55,seg(t,B.spion,B.hitam));
  document.getElementById('grade').style.opacity=cold*.85;
  document.getElementById('vig').style.opacity=.72+.28*Math.max(punch,cold*.8)+.06*Math.sin(t*2.4);
  const gr=document.getElementById('grain');
@@ -1242,9 +1237,9 @@ window.renderFrame=function(t){
  rimLight.intensity=ext?26+18*Math.sin(t*.9):14+30*punch+10*Math.sin(t*1.7);
  rimLight.position.set(3.4*Math.cos(t*.35),2.6+Math.sin(t*.5)*.4,3.2);
  // kopi sachet membesar terbaca saat disebut; setir bergetar saat diketuk
- const kopiU=pulse(t,L(14).start-.1,L(15).end);
+ const kopiU=pulse(t,L(8).start-.1,L(8).end+.4);
  kopiGroup.scale.setScalar(1.35+.55*kopiU);kopiGroup.position.y=.8+.1*kopiU;
- const tapU=(t>L(16).start&&t<L(16).end)?1:0;
+ const tapU=(t>L(9).start&&t<L(9).end)?1:0;
  setir.rotation.z=tapU*Math.sin(t*26)*.035;
  updateAmbience(t,ext?'ext':'in');
  updateSubtitle(t,subTop,subSize);

@@ -46,7 +46,7 @@ const DUR=await page.evaluate(()=>window.DUR);await browser.close();
 console.log('DUR',DUR);
 mkdirSync(join(root,'out'),{recursive:true});
 const sd=join(root,'out','stills');mkdirSync(sd,{recursive:true});
-const st=[2,9.4,13,23.2,31.5,38,48.5,56,61,65,72,77.5,81.3,87,91.5].filter(t=>t<DUR-1);
+const st=[2,9,13.8,17,23,27,29.5,33,39.5,44,47.5,50.3,53.5,57.8,61.5,65,70.5,74.5].filter(t=>t<DUR-1);
 await stills(st,sd);
 if(mode==='preview'){
   const d=join(root,'frames-preview');mkdirSync(d,{recursive:true});
