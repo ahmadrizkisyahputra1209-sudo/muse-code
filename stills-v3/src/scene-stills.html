@@ -264,7 +264,7 @@ box(warung,2.05,.42,.08,matTex(texSign([['WARUNG',96,0,150],['TUTUP',72,'#c22e1f
 box(warung,2.1,.1,.55,mat(0x6e2c10),0,2.2,.22);
 blob(world,-4.3,-2.1,1.15,.55,.35);
 // motor parkir kiri depan
-const motor=new THREE.Group();motor.position.set(-2.15,0,2.9);motor.scale.setScalar(.82);motor.rotation.y=.5;world.add(motor);
+const motor=new THREE.Group();motor.position.set(-2.95,0,-1.85);motor.scale.setScalar(.68);motor.rotation.y=.5;world.add(motor);
 [[-.52],[.52]].forEach(([mx])=>{const t=new THREE.Mesh(new THREE.TorusGeometry(.27,.075,12,26),mat(0x22222a));
  t.position.set(mx,.27,0);t.castShadow=true;motor.add(t);
  sph(motor,.09,mat(0xc9ced6),mx,.27,.05);});
