@@ -1,0 +1,1 @@
+{"dependencies":{"puppeteer-core":"23.11.1","three":"0.158.0"},"description":"Benchmark + render bean-head v5 di GitHub Codespaces","name":"muse-render-codespace","private":true,"scripts":{"benchmark":"node render-codespace.mjs benchmark","check":"node render-codespace.mjs check","full":"node render-codespace.mjs full --workers=4"},"type":"module","version":"1.0.0"}
