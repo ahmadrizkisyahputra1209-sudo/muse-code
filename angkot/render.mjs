@@ -66,3 +66,41 @@ if (mode === 'chunk') {
   console.log(`CHUNK ${a}-${b} s=${((Date.now() - t0) / 1000).toFixed(1)}`);
   process.exit(0);
 }
+mkdirSync(join(root, 'out'), {recursive: true});
+if (mode === 'preview') {
+  const stillDir = join(root, 'out', 'stills');
+  mkdirSync(stillDir, {recursive: true});
+  await renderStills([1.5, 4.6, 7.0, 15.0, 24.0, 29.5, 33.5, 38.6, 41.5], stillDir);
+  const frameDir = join(root, 'frames-preview');
+  mkdirSync(frameDir, {recursive: true});
+  await renderChunk(0, FPS * 5, frameDir);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS),
+    '-i', join(frameDir, 'frame-%05d.jpg'),
+    '-i', join(root, 'audio', 'mix-final.wav'),
+    '-t', '5', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18',
+    '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-shortest',
+    join(root, 'out', 'preview-5s.mp4')]);
+} else {
+  const frameDir = join(root, 'frames');
+  mkdirSync(frameDir, {recursive: true});
+  const chunk = Math.ceil(FRAMES / workers);
+  const jobs = [];
+  for (let w = 0; w < workers; w++) {
+    const a = w * chunk, b = Math.min(FRAMES, a + chunk);
+    if (a >= b) break;
+    jobs.push(new Promise((res, rej) => {
+      const p = spawn(process.execPath,
+        [fileURLToPath(import.meta.url), 'chunk', String(a), String(b)],
+        {stdio: 'inherit'});
+      p.on('exit', c => c === 0 ? res() : rej(new Error('chunk exit ' + c)));
+    }));
+  }
+  await Promise.all(jobs);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS),
+    '-i', join(frameDir, 'frame-%05d.jpg'),
+    '-i', join(root, 'audio', 'mix-final.wav'),
+    '-t', String(DUR), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18',
+    '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k',
+    '-movflags', '+faststart', join(root, 'out', 'part1.mp4')]);
+}
+console.log(`RENDER mode=${mode} s=${((Date.now() - t0) / 1000).toFixed(1)}`);
