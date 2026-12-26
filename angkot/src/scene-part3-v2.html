@@ -881,10 +881,10 @@ for(let i=0;i<14;i++){const s=sph(world,.09,new THREE.MeshBasicMaterial(
  {color:0xbcc8d8,transparent:true,opacity:0,depthWrite:false}),0,-9,0,{cast:false});
  asap.push({s,ph:i/14});}
 // gerbang kuburan + papan Kenanga 3 (beat kuburan)
-const kuburan=new THREE.Group();kuburan.position.set(3.05,0,-2.95);kuburan.scale.setScalar(1.08);kuburan.visible=false;world.add(kuburan);
-[-1.05,1.05].forEach(x=>{box(kuburan,.34,2.9,.34,mat(0x4a5060),x,1.45,0);
+const kuburan=new THREE.Group();kuburan.position.set(2.95,0,-2.15);kuburan.scale.setScalar(1.28);kuburan.visible=false;world.add(kuburan);
+[-1.05,1.05].forEach(x=>{box(kuburan,.36,2.9,.36,mat(0x707a8c),x,1.45,0);
  sph(kuburan,.24,mat(0x596273),x,3.05,0);});
-box(kuburan,2.5,.42,.3,mat(0x3d4454),0,2.95,0);
+box(kuburan,2.5,.42,.3,mat(0x596273),0,2.95,0);
 box(kuburan,1.85,.62,.08,matTex(texSign([['JL. KENANGA 3',72,0,150],['TPU KENANGA',62,'#9fd8ef',258]],
  '#243c5e','#ffffff','#ffd23f')),0,2.95,.18,{inkOp:.6});
 for(let i=0;i<7;i++){const gx=-.9+i*.3;box(kuburan,.05,1.9,.05,mat(0x22262e),gx,1.05,-.05,{ink:false});}
@@ -1260,7 +1260,7 @@ window.renderFrame=function(t){
  uangDash.visible=!ext;
  const uangU=beat==='KENANGA_UANG'?ease(seg(t,29.5,29.6)):0;
  uangDash.scale.setScalar(1+uangU*.25);
- let subTop='80%',subSize=72;
+ let subTop='80%',subSize=58;
  if(beat==='HOOK'){
   camPose(t,[[0,-1.6,3.1,11.2,0,1.2,-.8],[12.563,-.4,2.15,9.4,0,1.32,-.6],[17.75,.3,1.8,8.45,.1,1.3,-.6]]);
   setChar(dimas,world,-1.18,.98+Math.sin(t*1.9)*.02,1.35,1.08,.1);
@@ -1284,16 +1284,16 @@ window.renderFrame=function(t){
  }else if(beat==='KENANGA_UANG'){
   camPose(t,[[24.833,-.2,1.95,5.5,0,1.5,.1],[27.686,.15,1.9,4.9,.1,1.45,0],
    [28.136,-.25,1.72,4.15,-.2,1.25,.6],[30.728,-.1,1.85,4.7,0,1.45,.2]]);
-  subTop='83%';subSize=66;
+  subTop='83%';subSize=54;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
   const pd=poseDimas(t);pd.uang=t>=29.5&&t<30.4;pd.uangA=seg(t,29.5,29.9)*(1-seg(t,30.0,30.4));drawCached(dimas,pd);
   setChar(tua,interior,.72,1.18+Math.sin(t*1.7+1)*.012,-1.0,.9,-.06);
   const pi=poseTua(t);pi.uang=t>=28.136&&t<29.5;pi.uangA=seg(t,28.136,28.6)*(1-seg(t,29.2,29.5));pi.hp=false;drawCached(tua,pi);
   tuaFace.visible=false;
  }else if(beat==='INTERIOR'){
-  camPose(t,[[30.728,-.15,2.0,5.25,0,1.55,.2],[37.501,.28,1.94,4.55,.18,1.56,.2],[39.342,.2,1.96,4.85,.05,1.52,.15],
+  camPose(t,[[30.728,-.15,2.0,5.25,0,1.55,.2],[37.501,.08,1.94,4.85,.05,1.56,.2],[39.342,.2,1.96,4.85,.05,1.52,.15],
    [42.71,.05,1.9,4.65,0,1.6,.3],[52.72,0,1.95,4.9,0,1.55,.2]]);
-  subTop='83%';subSize=66;
+  subTop='83%';subSize=54;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
   drawCached(dimas,poseDimas(t));
   setChar(tua,interior,.72,1.18+Math.sin(t*1.7+1)*.012,-1.0,.9,-.06);
@@ -1306,21 +1306,21 @@ window.renderFrame=function(t){
   drawCached(dimas,poseDimas(t));
   hideChar(tua); // hilang, pintu tertutup
  }else if(beat==='HP_JOK'){
-  camPose(t,[[55.76,-.1,1.95,5.6,.15,1.45,-.2],[59.896,.12,1.88,4.7,.38,1.36,-.1],
+  camPose(t,[[55.76,-.1,1.95,5.6,.15,1.45,-.2],[59.896,0,1.88,5.05,.25,1.36,-.1],
    [63.964,.18,1.84,4.75,.4,1.34,0]]);
-  subTop='85%';subSize=60;
+  subTop='85%';subSize=52;
   setChar(dimas,interior,-.8,1.02+Math.sin(t*1.7)*.012,1.25,1.0,.18);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false; // spion kosong
  }else if(beat==='FOTO_RS'){
   camPose(t,[[63.964,.18,1.84,4.75,.4,1.34,0],[78.05,.3,1.78,4.2,.45,1.34,.15]]);
-  subTop='87%';subSize=56;
+  subTop='87%';subSize=50;
   setChar(dimas,interior,-.78,1.0,1.28,.98,.16);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false;
  }else if(beat==='SPION_AKHIR'){
   camPose(t,[[78.05,0,1.98,5.15,0,1.72,.6],[81.45,.08,2.14,4.35,.05,2.05,1.0]]);
-  subTop='85%';subSize=60;
+  subTop='85%';subSize=52;
   setChar(dimas,interior,-.72,1.02,1.22,1.05,.1);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false; // bangku kosong di spion, gantungan berhenti
