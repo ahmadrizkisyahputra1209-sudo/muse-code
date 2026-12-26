@@ -87,11 +87,12 @@ const texHP=ctex(420,760,(g,w,h)=>{ // layar HP: foto rumah sakit + notifikasi
  g.moveTo(356,294);g.quadraticCurveTo(320,380,258,420);g.stroke();
  // notifikasi
  g.fillStyle='rgba(16,20,38,.94)';g.strokeStyle='#ffd23f';g.lineWidth=6;
- g.beginPath();g.roundRect(26,26,368,118,30);g.fill();g.stroke();
+ g.beginPath();g.roundRect(26,26,368,148,30);g.fill();g.stroke();
  g.fillStyle='#ffd23f';g.textAlign='left';g.font='900 34px Nunito,Arial';
  g.fillText('PESAN MASUK',52,72);
- g.fillStyle='#ffffff';g.font='900 40px Nunito,Arial';
- g.fillText('Jangan ambil',52,118);g.fillText('trayek besok.',238,118);
+ g.fillStyle='#ffffff';g.font='900 37px Nunito,Arial';
+ g.fillText('Jangan ambil trayek',52,112);
+ g.fillText('besok.',52,150);
  // retak layar
  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;
  [[40,700,180,560],[180,560,150,430],[180,560,300,640],[300,640,384,600]].forEach(([a,b,c,d])=>{
@@ -225,14 +226,14 @@ const rain=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial(
  {color:0xaaccee,transparent:true,opacity:.34}));
 world.add(rain);
 // bekas halte: tiang sisa + papan miring
-const halte=new THREE.Group();halte.position.set(2.05,0,-1.55);world.add(halte);
+const halte=new THREE.Group();halte.position.set(2.62,0,-1.2);world.add(halte);
 cyl(halte,.05,.06,2.5,mat(0x555c66),0,1.25,0,{rz:.05});
 const papanHalte=box(halte,1.25,.92,.06,matTex(texSign(
  [['HALTE',92,0,118],['DIBONGKAR',78,'#c22e1f',222],['sejak 2016',52,'#666',306]],
  '#e8e2d4','#2b2b33','#7a4a21')),0,2.62,0);
 papanHalte.rotation.z=-.13;
 box(halte,.7,.34,.5,mat(0x5a6070),-.25,.17,.25,{ry:.4}); // bongkahan beton
-blob(world,2.05,-1.5,.75,.5,.4);
+blob(world,2.62,-1.15,.75,.5,.4);
 // ---------- angkot biru 3D toon ----------
 const angkot=new THREE.Group();angkot.position.set(.15,0,-.55);angkot.rotation.y=-.32;world.add(angkot);
 const biru=mat(0x1f6fd6),biruTua=mat(0x1859ad),biruMuda=mat(0x2b7fe0);
@@ -465,12 +466,12 @@ function place(ch,x,y,z,s=1,ry=0){ch.mesh.position.set(x,y,z);
 
 // ---------- interior set (shot 3) ----------
 const interior=new THREE.Group();interior.visible=false;scene.add(interior);
-const inLight=new THREE.PointLight(0xffc46b,26,12,1.7);
+const inLight=new THREE.PointLight(0xffc46b,11,12,1.7);
 inLight.position.set(0,2.5,1.6);interior.add(inLight);
 box(interior,4.6,3.4,.24,mat(0x2c3a5e),0,1.7,-1.7,{inkOp:.3});       // dinding belakang
 box(interior,.24,3.4,4.6,mat(0x34466e),-2.2,1.7,.4,{inkOp:.3});
 box(interior,.24,3.4,4.6,mat(0x34466e),2.2,1.7,.4,{inkOp:.3});
-box(interior,4.6,.24,4.6,mat(0x46598a),0,3.35,.4,{inkOp:.3});        // plafon
+box(interior,4.6,.24,4.6,mat(0x2e3c5e),0,3.35,.4,{inkOp:.3});        // plafon
 const lantaiIn=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),mat(0x232c44));
 lantaiIn.rotation.x=-Math.PI/2;lantaiIn.position.set(0,0,.4);
 lantaiIn.receiveShadow=true;interior.add(lantaiIn);
@@ -489,25 +490,28 @@ for(let i=0;i<40;i++){const dx=-1.05+rnd(i,41)*2.1,dy=2.08+rnd(i,42)*.72;
 // dashboard foreground + setir + uang lama
 box(interior,4.4,.75,1.1,mat(0x2c2c34),0,.55,2.15,{inkOp:.4});
 box(interior,4.4,.16,1.16,mat(0x3a3f47),0,.98,2.15,{inkOp:.35});
-const setir=new THREE.Mesh(new THREE.TorusGeometry(.42,.055,14,36),mat(0x22222a));
-setir.position.set(-1.02,1.28,1.78);setir.rotation.x=.42;setir.castShadow=true;interior.add(setir);
+const setir=new THREE.Mesh(new THREE.TorusGeometry(.33,.045,14,36),mat(0x22222a));
+setir.position.set(-1.06,1.22,1.62);setir.rotation.x=.42;setir.castShadow=true;interior.add(setir);
 cyl(interior,.05,.05,.5,mat(0x3a3f47),-1.02,1.14,1.95,{rx:1.1});
 const uangDash=box(interior,.62,.36,.03,matTex(texSign(
  [['1000',120,0,150],['SERIBU RUPIAH',58,'#5a4322',248],['uang lama',48,'#8a6a35',322]],
  '#d8c9a0','#5a4322','#8a6a35')),.28,1.12,1.98,{inkOp:.6});
 uangDash.rotation.set(-.5,.15,.08);
 // jam dashboard kecil
-box(interior,.72,.36,.06,mat(0x10182e),.95,1.18,1.94,{inkOp:.6});
-box(interior,.66,.3,.065,matTex(texClock),.95,1.18,1.94,{inkOp:.6});
+box(interior,.6,.3,.06,mat(0x10182e),1.42,1.1,1.9,{inkOp:.6});
+box(interior,.55,.25,.065,matTex(texClock),1.42,1.1,1.9,{inkOp:.6});
 // spion tengah + wajah ibu di pantulan
 cyl(interior,.03,.03,.4,mat(0x3a3f47),0,3.05,1.55,{rx:.5});
 box(interior,1.5,.62,.09,mat(0x222228),0,2.78,1.62,{inkOp:.7});
-box(interior,1.38,.5,.1,mat(0x46688e),0,2.78,1.62,{inkOp:.5});
-const ibuSpion=makeChar('ibu');interior.attach(ibuSpion.mesh);
-ibuSpion.mesh.position.set(.22,2.6,1.7);ibuSpion.mesh.scale.setScalar(.27);
-ibuSpion.shadow.visible=false;
+box(interior,1.38,.5,.1,new THREE.MeshBasicMaterial({color:0x33506e}),0,2.78,1.62,{inkOp:.5});
+const ibuSpion=makeChar('ibu');ibuSpion.mesh.visible=false;ibuSpion.shadow.visible=false;
+const ibuFaceTex=ibuSpion.tex.clone();ibuFaceTex.repeat.set(.62,.46);
+ibuFaceTex.offset.set(.19,.5);ibuFaceTex.needsUpdate=true;
+const ibuFace=new THREE.Mesh(new THREE.PlaneGeometry(.66,.5),
+ new THREE.MeshBasicMaterial({map:ibuFaceTex,transparent:true,alphaTest:.08}));
+ibuFace.position.set(.24,2.78,1.69);interior.add(ibuFace);
 // HP retak foreground kanan di jok/dashboard edge, foto RS terbaca
-const hpGroup=new THREE.Group();hpGroup.position.set(.92,1.02,1.55);
+const hpGroup=new THREE.Group();hpGroup.position.set(.66,1.14,1.5);
 hpGroup.rotation.set(-.32,-.24,.1);interior.add(hpGroup);
 box(hpGroup,.78,1.38,.07,mat(0x16161e),0,0,0,{inkOp:.8});
 const hpScreen=box(hpGroup,.68,1.26,.075,new THREE.MeshBasicMaterial({map:texHP}),0,0,.012,{ink:false,cast:false});
@@ -532,11 +536,11 @@ window.renderShot=function(n){
   subEl.innerHTML='Sepi amat... satu putaran lagi, <span class="act">pulang.</span>';
  }else if(n===2){ // ibu naik dari bekas halte
   world.visible=true;interior.visible=false;
-  camera.position.set(.1,1.72,7.4);camera.lookAt(.15,1.28,-.5);
-  place(ibu,1.05,1.02,1.45,1.1,-.06);
-  drawChar(ibu,{expr:'datar',armL:[96*D,-44*D],armR:[34*D,-66*D],
+  camera.position.set(.05,1.72,8.3);camera.lookAt(.15,1.28,-.5);
+  place(ibu,.92,1.02,1.45,1.08,-.06);
+  drawChar(ibu,{expr:'datar',armL:[96*D,-44*D],armR:[58*D,-96*D],
    headTilt:.03,lookX:-4,mouthO:.4,uang:true,hp:true});
-  place(dimas,-1.5,.98,1.3,1.04,.14);
+  place(dimas,-1.28,.98,1.3,1.04,.14);
   drawChar(dimas,{expr:'bingung',armL:[108*D,-20*D],armR:[-64*D,-30*D],
    headTilt:-.06,lookX:6,mouthO:.5});
   subEl.innerHTML='Lah, halte-nya kan <span class="act">udah—</span>';
@@ -544,7 +548,7 @@ window.renderShot=function(n){
   world.visible=false;interior.visible=true;
   camera.position.set(0,1.92,6.3);camera.lookAt(0,1.42,.3);
   interior.add(dimas.mesh);interior.add(dimas.shadow);
-  dimas.mesh.position.set(-1.02,1.02,1.3);dimas.mesh.scale.setScalar(.98);
+  dimas.mesh.position.set(-.9,1.04,1.28);dimas.mesh.scale.setScalar(.98);
   dimas.mesh.rotation.y=.12;dimas.shadow.visible=false;
   drawChar(dimas,{expr:'takut',armL:[66*D,-58*D],armR:[52*D,-72*D],
    headTilt:-.08,headX:8,lookX:6});
