@@ -28,35 +28,31 @@ canvas{display:block}
 // ===== Part3 Angkot Terakhir 23.59 — Penumpang Terakhir (penutup seri) — basis stills v3 (nilai 82), animasi hidup =====
 // INTEGRATOR: DUR/TIMING sudah audio final (timing-v2.json). Format baris:
 // {spk:'D'|'I', text:'...', start:detik, end:detik}. TIMING kosong = DEMO_TIMING pratinjau.
-const DUR=92.167; // audio final Part3 V2 (timing-part3-v2.json)
+const DUR=82.65; // audio final Part3 V2 narasi (timing-part3-v2.json)
 const TIMING=[
- {id:'d01',spk:'D',text:"Katanya hari ini libur... tapi setoran belum nutup juga.",start:0.32,end:4.803},
- {id:'d02',spk:'D',text:"Satu putaran aja. Habis itu pulang, beneran pulang.",start:5.183,end:9.493},
- {id:'y03',spk:'Y',text:"Bang, ini angkot ke mana ya?",start:9.313,end:11.69},
- {id:'d04',spk:'D',text:"Eh, naik dulu aja Dek, pelan-pelan. Nanti aku anter.",start:11.99,end:16.43},
- {id:'y05',spk:'Y',text:"Iya Bang. Hujannya awet banget ya?",start:16.71,end:19.368},
- {id:'d06',spk:'D',text:"Iya, dari tadi ini. Kamu turun di mana?",start:19.628,end:23.174},
- {id:'y07',spk:'Y',text:"Jalan Kenanga tiga, Bang.",start:23.454,end:25.588},
- {id:'d08',spk:'D',text:"Kenanga tiga... lagi. Ya udah, bisa kok.",start:26.008,end:29.029},
- {id:'y09',spk:'Y',text:"Nih ongkosnya, Bang.",start:29.349,end:30.606},
- {id:'d10',spk:'D',text:"Uang lama lagi...",start:31.056,end:32.668},
- {id:'y11',spk:'Y',text:"Laku kan, Bang? Kata orang masih laku.",start:32.968,end:35.922},
- {id:'d12',spk:'D',text:"Hehe... iya. Di sini masih laku kok.",start:36.262,end:39.352},
- {id:'y13',spk:'Y',text:"Bang, aku pengen jadi sopir juga nanti.",start:39.752,end:42.408},
- {id:'d14',spk:'D',text:"Hah? Kenapa pengen jadi—",start:42.688,end:44.871},
- {id:'y15',spk:'Y',text:"Biar bisa pulang tiap malam, Bang.",start:44.691,end:46.963},
- {id:'d16',spk:'D',text:"Bentar... muka kamu kok... kok mirip banget sama—",start:47.513,end:50.997},
- {id:'y17',spk:'Y',text:"Mirip siapa, Bang?",start:51.317,end:52.56},
- {id:'d18',spk:'D',text:"Dengerin aku ya. Suatu hari nanti, kalau kamu udah gede—",start:53.01,end:57.36},
- {id:'d19',spk:'D',text:"Jangan ambil trayek malam ini. Yang jam segini.",start:57.66,end:61.279},
- {id:'y20',spk:'Y',text:"Lah, kenapa emangnya, Bang?",start:61.579,end:63.304},
- {id:'d21',spk:'D',text:"Jangan berhenti di jam segini. Janji ya sama aku?",start:63.684,end:67.161},
- {id:'y22',spk:'Y',text:"Udah sampai, Bang.",start:67.961,end:69.045},
- {id:'d23',spk:'D',text:"Iya Dek, bentar— loh?! Dek?",start:69.365,end:71.756},
- {id:'d24',spk:'D',text:"Pintunya belum kebuka...",start:72.456,end:74.321},
- {id:'d25',spk:'D',text:"Ini karcis... lah, ada fotoku di sini?",start:76.721,end:79.923},
- {id:'d26',spk:'D',text:"Udah cukup. Malam ini kita pulang aja.",start:80.423,end:83.214},
- {id:'d27',spk:'D',text:"Jamnya... jalan lagi. Akhirnya jalan lagi.",start:84.114,end:87.567}];
+ {id:'n01',spk:'N',text:"Malam ketiga, Dimas sebenarnya mau libur.",start:0.32,end:3.492},
+ {id:'n02',spk:'N',text:"Tapi setoran lagi-lagi belum nutup.",start:3.912,end:6.751},
+ {id:'n03',spk:'N',text:"Satu putaran aja, katanya.",start:7.201,end:9.459},
+ {id:'n04',spk:'N',text:"Habis itu pulang.",start:9.879,end:11.963},
+ {id:'n05',spk:'N',text:"Jam sebelas lima puluh sembilan, penumpang terakhir naik dari bekas halte.",start:12.563,end:17.25},
+ {id:'y06',spk:'Y',text:"Bang, ini angkot ke mana ya?",start:17.75,end:20.243},
+ {id:'n07',spk:'N',text:"Anak muda, wajahnya persis Dimas waktu masih belasan.",start:20.893,end:24.333},
+ {id:'n08',spk:'N',text:"Tujuannya tetap sama: Jalan Kenanga tiga.",start:24.833,end:27.686},
+ {id:'n09',spk:'N',text:"Ongkosnya tetap uang lama.",start:28.136,end:30.178},
+ {id:'n10',spk:'N',text:"Di tengah jalan, anak itu cerita.",start:30.728,end:33.149},
+ {id:'n11',spk:'N',text:"Dia pengen jadi sopir juga, biar bisa pulang tiap malam.",start:33.569,end:36.901},
+ {id:'n12',spk:'N',text:"Dimas langsung sadar.",start:37.501,end:38.922},
+ {id:'n13',spk:'N',text:"Itu dirinya sendiri, yang lebih muda.",start:39.342,end:42.21},
+ {id:'n14',spk:'N',text:"Jadi Dimas memperingatkan dia: jangan ambil trayek malam ini, jangan berhenti di jam segini.",start:42.71,end:48.454},
+ {id:'d15',spk:'D',text:"Jangan berhenti di jam segini. Janji ya?",start:48.904,end:51.82},
+ {id:'n16',spk:'N',text:"Pas sampai, bangkunya kosong.",start:52.72,end:55.16},
+ {id:'n17',spk:'N',text:"Pintu belum kebuka.",start:55.76,end:57.496},
+ {id:'n18',spk:'N',text:"Yang tertinggal karcis kecil, ada foto Dimas di situ.",start:59.896,end:63.364},
+ {id:'n19',spk:'N',text:"Malam itu Dimas mutusin pulang.",start:63.964,end:66.274},
+ {id:'n20',spk:'N',text:"HP-nya berubah: foto tersenyum, pesan sampai rumah.",start:66.724,end:70.433},
+ {id:'n21',spk:'N',text:"Hujan reda.",start:70.933,end:72.06},
+ {id:'n22',spk:'N',text:"Spion kosong.",start:72.51,end:73.75},
+ {id:'n23',spk:'N',text:"Dan jamnya akhirnya jalan lagi... lewat dari dua belas.",start:74.45,end:78.05}];
 // ===== Still gate v2 Angkot Terakhir 23.59 — gaya bean-head v5 =====
 // Dunia 3D toon gang malam + rig bean-head canvas billboard proporsi v5
 // (kepala besar ellipse, outline tebal #4a2430, badan kapsul, shading lembut).
@@ -994,7 +990,7 @@ function updateAmbience(t,mode){
   pos[i+3]=pos[i]-.07;pos[i+4]=y-.42;pos[i+5]=rainBase[i+5];}
  rainGeo.attributes.position.needsUpdate=true;
  rain.visible=mode==='ext';rainFg.visible=mode==='ext';
- const reda=t>80.423?Math.max(.12,1-(t-80.423)*.11):1; // hujan reda sesudah keputusan pulang
+ const reda=t>63.964?Math.max(.12,1-(t-63.964)*.11):1; // hujan reda sesudah keputusan pulang
  rain.material.opacity=.34*reda;
  {const fp=rainFgGeo.attributes.position.array,ff=(t*5.1)%7;
   for(let i=0;i<fp.length;i+=6){let y=rainFgBase[i+1]-ff;if(y<0)y+=7;
@@ -1005,7 +1001,7 @@ function updateAmbience(t,mode){
  // ripple genangan
  ripples.forEach(r=>{const u=((t*r.sp+r.ph)%1);
   const sc=.04+u*r.max*1.35;r.m.scale.set(sc,sc*.55,1);
-  r.m.material.opacity=(1-u)*.55*(t>80.423?Math.max(.12,1-(t-80.423)*.16):1);});
+  r.m.material.opacity=(1-u)*.55*(t>63.964?Math.max(.12,1-(t-63.964)*.16):1);});
  genanganFg.forEach(g=>{g.hl.position.x=g.x-.3+Math.sin(t*.9+g.ph)*g.rx*.34;
   g.hl.material.opacity=.2+.14*Math.sin(t*2.1+g.ph);
   g.p.material.opacity=.13+.05*Math.sin(t*1.6+g.ph*2);});
@@ -1030,16 +1026,16 @@ function updateAmbience(t,mode){
  posterIn.rotation.z=.05+Math.sin(t*5.1+1)*.01;
  kertas.rotation.z=.06+Math.sin(t*4.2)*.05;
  // asap knalpot (posisi dunia dari knalpot angkot)
- const moving=(t<1.6||(t>67.961&&t<69.365)||t>80.423)?1:.45; // putar balik/pulang sesudah d26
+ const moving=(t<1.6||(t>52.72&&t<53.0)||t>63.964)?1:.45; // putar balik/pulang sesudah d26
  asap.forEach(o=>{const u=((t*.5+o.ph)%1);
   o.s.position.set(angkot.position.x-1.95-u*1.15, .3+u*.85+Math.sin(u*9+o.ph*7)*.08,
    angkot.position.z+.62+u*.3);
   const sc=.5+u*2.1;moving; o.s.scale.set(sc,sc*.8,sc);
   o.s.material.opacity=(1-u)*.26*moving;});
  // gantungan + pegangan bergoyang
- const gantungAmp=t>87.567?Math.max(0,1-(t-87.567)/1.6):1; // berhenti bergoyang = pola putus
+ const gantungAmp=t>78.05?Math.max(0,1-(t-78.05)/1.6):1; // berhenti bergoyang = pola putus
  gantunganGroup.rotation.z=(Math.sin(t*2.2)*.16+Math.sin(t*3.7)*.05)*gantungAmp;
- pegangan.forEach((p,i)=>{p.rotation.z=Math.sin(t*1.9+i*1.1)*.13*(t>87.567?Math.max(.15,1-(t-87.567)/2):1);
+ pegangan.forEach((p,i)=>{p.rotation.z=Math.sin(t*1.9+i*1.1)*.13*(t>78.05?Math.max(.15,1-(t-78.05)/2):1);
   p.rotation.x=Math.sin(t*1.5+i)*.07;});
  // wiper
  const wiperSweep=Math.sin(t*1.9)>0?Math.sin(t*1.9):0;
@@ -1052,21 +1048,21 @@ function updateAmbience(t,mode){
   o.d.position.y=2.78-u*.72;o.d.position.x=o.x+u*.08;
   o.d.material.opacity=.25+.4*Math.sin(u*Math.PI);});
  // streak lampu lewat (interior jalan)
- const jalan=t>=16.71&&t<67.961;
+ const jalan=t>=24.833&&t<52.72;
  streaks.forEach(o=>{const u=((t*.42+o.ph)%1);
   o.s.position.z=-1.15+u*2.1;o.s.material.opacity=jalan?Math.sin(u*Math.PI)*.5:0;});
 }
 
 
 // ===== TIMELINE Part1-v2 (beat approx; integrator sesuaikan ke TIMING audio) =====
-const BEATS={HOOK:[0,9.313],NAIK:[9.313,16.71],KENANGA_UANG:[16.71,39.752],INTERIOR:[39.752,67.961],
- KUBURAN:[67.961,72.456],HP_JOK:[72.456,80.423],FOTO_RS:[80.423,87.567],SPION_AKHIR:[87.567,90.967],HITAM:[90.967,92.167]};
+const BEATS={HOOK:[0,17.75],NAIK:[17.75,24.833],KENANGA_UANG:[24.833,30.728],INTERIOR:[30.728,52.72],
+ KUBURAN:[52.72,55.76],HP_JOK:[55.76,63.964],FOTO_RS:[63.964,78.05],SPION_AKHIR:[78.05,81.45],HITAM:[81.45,82.65]};
 // DEMO_TIMING hanya pratinjau bila TIMING (di atas) masih kosong.
 const DEMO_TIMING=[
  {spk:'D',text:'Sepi amat... satu putaran lagi, pulang.',start:.3,end:3.6},
  {spk:'D',text:'Lah, halte-nya kan udah—',start:4.4,end:5.7},
  {spk:'I',text:'Masih ada yang nunggu, Nak.',start:5.9,end:7.3},
- {spk:'D',text:'Eh— iya, Bu. Naik, naik. Hati-hati, licin.',start:7.5,end:15.1},
+ {spk:'D',text:'Eh— iya, Bu. Naik, naik. Hati-hati, licin.',start:7.5,end:22.4},
  {spk:'I',text:'Jalan Kenanga tiga.',start:11.6,end:13.0},
  {spk:'D',text:'Kenanga tiga? Itu sekarang kan— eh, bisa. Bisa, Bu.',start:13.6,end:16.4},
  {spk:'I',text:'Ini ongkosnya.',start:16.8,end:17.9},
@@ -1110,9 +1106,9 @@ const subEl=document.getElementById('sub'),part2El=document.getElementById('part
 let lastSub='',subPopT=-9;
 function updateSubtitle(t,top,size){
  const l=lineAt(t);let html='';
- if(l&&t<90.967){const wi=wordInfo(l,t);
+ if(l&&t<81.45){const wi=wordInfo(l,t);
   // chunk 2 kata (1 kata bila kata panjang), kata aktif kuning
-  let s=wi.idx-(wi.idx%2);let chunk=wi.words.slice(s,s+2);
+  const cs=l.spk==='N'?3:2;let s=wi.idx-(wi.idx%cs);let chunk=wi.words.slice(s,s+cs);
   if(chunk.some(w=>w.length>11)){chunk=[wi.w];s=wi.idx;}
   html=chunk.map((w,i)=>s+i===wi.idx?`<span class="act">${w}</span>`:w).join(' ');}
  const key=html+top+size;
@@ -1121,8 +1117,8 @@ function updateSubtitle(t,top,size){
   subEl.style.opacity=html?1:0;}
  const pop=1+.13*Math.exp(-Math.max(0,t-subPopT)*9)*Math.cos(Math.max(0,t-subPopT)*22);
  subEl.style.transform=`scale(${pop.toFixed(3)})`;
- part2El.style.opacity=t>=88.35&&t<90.967?clamp((t-88.35)/.8,0,1):0;
- blackEl.style.opacity=t>=90.967?clamp((t-90.967)/.2,0,1):0;}
+ part2El.style.opacity=t>=79.45&&t<81.45?clamp((t-79.45)/.8,0,1):0;
+ blackEl.style.opacity=t>=81.45?clamp((t-81.45)/.2,0,1):0;}
 // --- kedip, idle, reaksi pendengar ---
 function blink(t,off){const c=(t+off)%3.4;return c<.11?Math.sin(c/.11*Math.PI):0;}
 function reaction(spk,t){ // 0.4 dtk sebelum giliran bicara: siap-siap bereaksi
@@ -1145,22 +1141,22 @@ function poseDimasRaw(t,beat){
  const spk=lineAt(t)&&lineAt(t).spk==='D',react=reaction('D',t);
  const gest=spk?Math.sin(t*7.5)*.16:0;
  let expr='senyum',armL=[112*D,-18*D],armR=[72*D,-24*D],tilt=.04,look=4,lean=0;
- if(beat==='HOOK'){expr=t<5.183?'datar':'bingung';armR=[44*D+Math.sin(t*5.2)*7*D,-72*D];tilt=.06+Math.sin(t*1.4)*.03;look=-3;
-  if(t>11.85){expr='bingung';look=8;tilt=-.06;}} // dengar suara muda
- if(beat==='NAIK'){expr=t<11.69?'bingung':'senyum';
+ if(beat==='HOOK'){expr=t<7.201?'datar':'bingung';armR=[44*D+Math.sin(t*5.2)*7*D,-72*D];tilt=.06+Math.sin(t*1.4)*.03;look=-3;
+  if(t>20.35){expr='bingung';look=8;tilt=-.06;}} // dengar suara muda
+ if(beat==='NAIK'){expr=t<20.243?'bingung':'senyum';
   armR=[-38*D+Math.sin(t*6)*14*D,-34*D];armL=[104*D,-26*D];tilt=-.05;look=7;}
- if(beat==='KENANGA_UANG'){expr=(t>23.454&&t<29.029)?'bingung':'senyum';
-  armL=[62*D,-58*D];armR=[54*D+gest,-66*D];look=t>29.349?-5:6;tilt=-.04;}
- if(beat==='INTERIOR'){expr=t>57.66?'takut':(t>47.513?'bingung':'senyum');
-  if(t>80.423)expr='senyum';
+ if(beat==='KENANGA_UANG'){expr=(t>24.833&&t<27.686)?'bingung':'senyum';
+  armL=[62*D,-58*D];armR=[54*D+gest,-66*D];look=t>28.136?-5:6;tilt=-.04;}
+ if(beat==='INTERIOR'){expr=t>42.71?'takut':(t>37.501?'bingung':'senyum');
+  if(t>63.964)expr='senyum';
   armL=[66*D,-58*D];armR=[52*D,-72*D];
-  const glance=(t%6)>4.4||t>53.01;look=glance?8:-4;tilt=glance?-.09:.03;
-  if(t>57.66&&t<61.279)armR=[158*D+gest,-30*D]; // menunjuk memperingatkan dirinya muda
-  if(t>47.9&&t<50.997)armR=[52*D+Math.sin((t-47.9)*13)*9*D*Math.exp(-(t-47.9)*.55),-72*D];} // ngetuk setir gugup
- if(beat==='KUBURAN'){expr=t<69.365?'senyum':(t<72.456?'bingung':'takut');
+  const glance=(t%6)>4.4||t>39.342;look=glance?8:-4;tilt=glance?-.09:.03;
+  if(t>42.71&&t<48.454)armR=[158*D+gest,-30*D]; // menunjuk memperingatkan dirinya muda
+  if(t>37.9&&t<38.922)armR=[52*D+Math.sin((t-37.9)*13)*9*D*Math.exp(-(t-37.9)*.55),-72*D];} // ngetuk setir gugup
+ if(beat==='KUBURAN'){expr=t<53.0?'senyum':(t<55.76?'bingung':'takut');
   armL=[104*D,-24*D];armR=[-72*D,-118*D];tilt=-.1;look=8;lean=.05;}
- if(beat==='HP_JOK'){expr=t<76.721?'bingung':'takut';armL=[70*D,-50*D];armR=[58*D,-60*D];tilt=.08;look=7;lean=.07;}
- if(beat==='FOTO_RS'){expr=t<84.114?'datar':'senyum'; // keputusan pulang -> lega
+ if(beat==='HP_JOK'){expr=t<59.896?'bingung':'takut';armL=[70*D,-50*D];armR=[58*D,-60*D];tilt=.08;look=7;lean=.07;}
+ if(beat==='FOTO_RS'){expr=t<74.45?'datar':'senyum'; // keputusan pulang -> lega
   armL=[66*D,-58*D];armR=[52*D,-72*D];tilt=-.03;look=6;lean=Math.sin(t*31)*.003;}
  if(beat==='SPION_AKHIR'){expr='senyum';
   armL=[66*D,-58*D];armR=[52*D,-72*D];tilt=-.02;look=8;lean=0;} // spion kosong, tenang
@@ -1168,20 +1164,20 @@ function poseDimasRaw(t,beat){
  return{expr,armL,armR,anticip:react,headTilt:tilt+Math.sin(t*1.25)*.022,lookX:look,
   lean:lean+Math.sin(t*1.1)*.012,mouthO:mouthFor('D',t),
   blink:blink(t,0),headY:Math.sin(t*1.9)*3.2,sway:Math.sin(t*2.1)*4,
-  tasSwing:Math.sin(t*1.7)*.045*(t>87.567?.25:1)+(spk?Math.sin(t*7.5)*.02:0)};}
+  tasSwing:Math.sin(t*1.7)*.045*(t>78.05?.25:1)+(spk?Math.sin(t*7.5)*.02:0)};}
 function poseTuaRaw(t,beat){ // penumpang muda: polos, bingung, senyum sopan
  const spk=lineAt(t)&&lineAt(t).spk==='Y',react=reaction('Y',t);
  const gest=spk?Math.sin(t*6.2)*.1:0;
  let expr='bingung',armL=[108*D,-16*D],armR=[72*D,-20*D],tilt=.02,look=-3,lean=0;
  if(beat==='HOOK'){expr='bingung';armL=[100*D,-38*D];armR=[64*D,-64*D];tilt=-.05;look=-6;}
  if(beat==='NAIK'){expr='bingung';armL=[96*D,-44*D];armR=[58*D,-96*D];lean=.06;}
- if(beat==='KENANGA_UANG'){expr=t>29.349?'senyum':'bingung';const sodor=t>29.0&&t<31.056;
+ if(beat==='KENANGA_UANG'){expr=t>28.136?'senyum':'bingung';const sodor=t>27.9&&t<29.5;
   armR=sodor?[172*D+gest,-28*D]:[76*D+gest,-26*D];armL=[100*D,-30*D];look=5;}
- if(beat==='INTERIOR'){expr=(t>57.66)?'bingung':'senyum';tilt=.05+Math.sin(t*.8)*.03;look=2;
+ if(beat==='INTERIOR'){expr=(t>42.71)?'bingung':'senyum';tilt=.05+Math.sin(t*.8)*.03;look=2;
   armL=[104*D,-22*D];armR=[76*D+gest,-26*D];
-  if(t>39.752&&t<42.408)armR=[150*D+gest,-36*D]; // semangat cerita mimpi sopir
-  if(t>51.317&&t<52.56)armR=[-118*D,-128*D]; // garuk kepala: mirip siapa?
-  if(t>61.579&&t<46.963){armL=[96*D,-70*D];armR=[84*D,-70*D];}} // tangan naik bingung diperingatkan
+  if(t>30.728&&t<36.901)armR=[150*D+gest,-36*D]; // semangat cerita mimpi sopir
+  if(t>39.342&&t<42.21)armR=[-118*D,-128*D]; // garuk kepala: mirip siapa?
+  if(t>48.904&&t<51.82){armL=[96*D,-70*D];armR=[84*D,-70*D];}} // tangan naik bingung diperingatkan
  if(beat==='SPION_AKHIR'){expr='senyum';look=0;tilt=0;}
  if(react>.4&&!spk)tilt+=.04*react;
  return{expr,armL,armR,anticip:react,headTilt:tilt+Math.sin(t*.95+2)*.02,lookX:look,
@@ -1210,40 +1206,40 @@ function beatOf(t){for(const k in BEATS)if(t>=BEATS[k][0]&&t<BEATS[k][1])return 
 
 window.renderFrame=function(t){
  t=clamp(t,0,DUR);const beat=beatOf(t);
- const ext=['HOOK','NAIK','KUBURAN'].includes(beat)&&!(beat==='KUBURAN'&&t>=72.456);
+ const ext=['HOOK','NAIK','KUBURAN'].includes(beat)&&!(beat==='KUBURAN'&&t>=55.76);
  world.visible=ext;interior.visible=!ext;
  kuburan.visible=beat==='KUBURAN'&&ext;
  halte.visible=!(beat==='KUBURAN');
- setClock(t<3.0?'23.58':(t<84.65?'23.59':(t<85.55?'00.00':'00.01'))); // jam jalan normal lagi
- const masuk=ease(seg(t,0,1.7)),sampai=ease(seg(t,67.961,69.05));
- const pulang=easeIO(seg(t,80.423,83.214)); // putar balik keputusan pulang (interior: streak/goyang reda)
+ setClock(t<3.0?'23.58':(t<74.75?'23.59':(t<75.4?'00.00':'00.01'))); // jam jalan normal lagi
+ const masuk=ease(seg(t,0,1.7)),sampai=ease(seg(t,52.72,54.0));
+ const pulang=easeIO(seg(t,63.964,66.274)); // putar balik keputusan pulang (interior: streak/goyang reda)
  angkot.position.x=beat==='KUBURAN'?lerp(-2.15,-1.15,sampai):lerp(-.85,.15,masuk);
  angkot.position.y=Math.sin(t*26)*.006+(beat==='HOOK'?Math.sin(seg(t,0,1.7)*Math.PI)*.02:0);
  angkot.rotation.z=Math.sin(t*19)*.0022;
  const rodaPutar=(1-masuk)*2.2+(beat==='KUBURAN'?(1-sampai)*2.6:0);
  rodaList.forEach(r=>r.rotation.z=-rodaPutar);
  let pintuU=0;
- if(beat==='NAIK')pintuU=clamp(easeOutBack(seg(t,11.85,12.7)),0,1.04)*(1-easeIO(seg(t,16.2,16.71)));
+ if(beat==='NAIK')pintuU=clamp(easeOutBack(seg(t,20.35,21.0)),0,1.04)*(1-easeIO(seg(t,23.9,24.833)));
  pintu.position.x=lerp(.62,1.42,pintuU);
  const jalanU=(beat==='INTERIOR'||beat==='KENANGA_UANG')?1:(beat==='FOTO_RS'?.55:0);
  interior.position.y=Math.sin(t*24)*.008*jalanU+Math.sin(t*13.7)*.005;
  interior.rotation.z=Math.sin(t*11.3)*.0025*jalanU;
  inLight.intensity=11+Math.sin(t*17)*.5+(beat==='HP_JOK'?-2.2:(beat==='FOTO_RS'||beat==='SPION_AKHIR'?1.6:0)); // hangat di akhir
- spionGroup.rotation.z=(Math.sin(t*2.0)*.014*jalanU+Math.sin(t*.9)*.006)*(t>87.567?Math.max(0,1-(t-87.567)/1.6):1);
+ spionGroup.rotation.z=(Math.sin(t*2.0)*.014*jalanU+Math.sin(t*.9)*.006)*(t>78.05?Math.max(0,1-(t-78.05)/1.6):1);
  // HP: mati di dashboard -> menyala berubah foto pulang di FOTO_RS
  const hpMat=hpScreen.material;
  if(beat==='FOTO_RS'){
-  const u=easeIO(seg(t,80.423,82.9));
+  const u=easeIO(seg(t,63.964,66.5));
   hpGroup.position.set(lerp(1.28,.72,u),lerp(.98,1.48,u),lerp(1.95,1.18,u));
   hpGroup.scale.setScalar(lerp(.42,1.42,u));
   hpGroup.rotation.set(lerp(-.42,-.16,u),lerp(-.1,-.16,u),.05);
-  const on=seg(t,81.04,81.39);
+  const on=seg(t,64.6,64.95);
   if(on>0&&hpMat.map!==texHPpulang){hpMat.map=texHPpulang;hpMat.needsUpdate=true;}
   hpOff.material.opacity=1-on;
   hpGlow.material.opacity=on*(.18+.07*Math.sin(t*5.2));
-  if(t>81.04&&t<81.84)hpGroup.position.x+=Math.sin(t*70)*.008;
+  if(t>64.6&&t<65.4)hpGroup.position.x+=Math.sin(t*70)*.008;
  }else if(beat==='SPION_AKHIR'||beat==='HITAM'){
-  const u=easeIO(seg(t,87.567,88.55));
+  const u=easeIO(seg(t,78.05,79.85));
   hpGroup.position.set(lerp(.72,1.28,u),lerp(1.48,.98,u),lerp(1.18,1.95,u));
   hpGroup.scale.setScalar(lerp(1.42,.42,u));
   hpGroup.rotation.set(lerp(-.16,-.42,u),-.12,.05);
@@ -1254,49 +1250,49 @@ window.renderFrame=function(t){
   if(hpMat.map!==texHP){hpMat.map=texHP;hpMat.needsUpdate=true;}}
  hpGroup.visible=!ext;
  // karcis berfoto + uang lama baru di jok: muncul halus saat bangku kosong
- const karcisU=easeIO(seg(t,72.456,73.46));
+ const karcisU=easeIO(seg(t,55.76,56.76));
  kunciGroup.visible=false;
- karcisGroup.visible=!ext&&t>=72.456;uangJok.visible=!ext&&t>=72.456;
+ karcisGroup.visible=!ext&&t>=55.76;uangJok.visible=!ext&&t>=55.76;
  karcisGroup.scale.setScalar(lerp(.7,1.75,karcisU));
  karcisGroup.position.y=lerp(.94,1.06,karcisU);
  uangJok.scale.setScalar(lerp(.6,1,karcisU));
  tasTua.visible=false;
  uangDash.visible=!ext;
- const uangU=beat==='KENANGA_UANG'?ease(seg(t,31.056,32.9)):0;
+ const uangU=beat==='KENANGA_UANG'?ease(seg(t,29.5,29.6)):0;
  uangDash.scale.setScalar(1+uangU*.25);
  let subTop='80%',subSize=72;
  if(beat==='HOOK'){
-  camPose(t,[[0,-.55,1.95,9.6,0,1.35,-.6],[9.313,.3,1.8,8.45,.1,1.3,-.6]]);
+  camPose(t,[[0,-1.6,3.1,11.2,0,1.2,-.8],[12.563,-.4,2.15,9.4,0,1.32,-.6],[17.75,.3,1.8,8.45,.1,1.3,-.6]]);
   setChar(dimas,world,-1.18,.98+Math.sin(t*1.9)*.02,1.35,1.08,.1);
   drawCached(dimas,poseDimas(t));
   setChar(tua,world,1.72,.94+Math.sin(t*1.7+1)*.012,1.15,1.0,-.08);
   drawCached(tua,poseTua(t));
  }else if(beat==='NAIK'){
-  camPose(t,[[9.313,.3,1.8,8.45,.1,1.3,-.6],[11.99,.45,1.74,8.1,.25,1.28,-.4],[16.71,.2,1.8,8.5,.1,1.3,-.5]]);
+  camPose(t,[[17.75,.3,1.8,8.45,.1,1.3,-.6],[20.243,.45,1.74,8.1,.25,1.28,-.4],[24.833,.2,1.8,8.5,.1,1.3,-.5]]);
   setChar(dimas,world,-1.24,.98+Math.sin(t*1.9)*.02,1.32,1.05,.14);
   drawCached(dimas,poseDimas(t));
-  const walk=easeIO(seg(t,12.6,15.9)),step=Math.abs(Math.sin(t*6.4))*.05*(walk>0&&walk<1?1:0);
-  const masukPintu=easeIO(seg(t,15.9,16.71));
+  const walk=easeIO(seg(t,20.8,23.4)),step=Math.abs(Math.sin(t*6.4))*.05*(walk>0&&walk<1?1:0);
+  const masukPintu=easeIO(seg(t,23.4,24.833));
   setChar(tua,world,lerp(1.72,.78,walk),.94+step+masukPintu*.22,lerp(1.15,.72,walk),
    lerp(1.0,.84,masukPintu),-.08);
   const p=poseTua(t);
   if(walk>0&&walk<1){p.armL=[96*D+Math.sin(t*6.4)*16*D,-40*D];
    p.armR=[58*D-Math.sin(t*6.4)*14*D,-80*D];p.lean=.07+Math.sin(t*6.4)*.03;}
-  p.uang=t>15.1;p.hp=false;p.uangA=seg(t,15.1,15.6);
+  p.uang=t>22.4;p.hp=false;p.uangA=seg(t,22.4,22.9);
   drawCached(tua,p);
   if(masukPintu>=1)hideChar(tua);
  }else if(beat==='KENANGA_UANG'){
-  camPose(t,[[16.71,-.2,1.95,5.5,0,1.5,.1],[23.454,.15,1.9,4.9,.1,1.45,0],
-   [31.056,-.25,1.72,4.15,-.2,1.25,.6],[39.752,-.1,1.85,4.7,0,1.45,.2]]);
+  camPose(t,[[24.833,-.2,1.95,5.5,0,1.5,.1],[27.686,.15,1.9,4.9,.1,1.45,0],
+   [28.136,-.25,1.72,4.15,-.2,1.25,.6],[30.728,-.1,1.85,4.7,0,1.45,.2]]);
   subTop='83%';subSize=66;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
-  const pd=poseDimas(t);pd.uang=t>=31.056&&t<38.9;pd.uangA=seg(t,31.056,31.56)*(1-seg(t,38.4,38.9));drawCached(dimas,pd);
+  const pd=poseDimas(t);pd.uang=t>=29.5&&t<30.4;pd.uangA=seg(t,29.5,29.9)*(1-seg(t,30.0,30.4));drawCached(dimas,pd);
   setChar(tua,interior,.72,1.18+Math.sin(t*1.7+1)*.012,-1.0,.9,-.06);
-  const pi=poseTua(t);pi.uang=t>=29.349&&t<31.056;pi.uangA=seg(t,29.349,29.85)*(1-seg(t,30.3,31.056));pi.hp=false;drawCached(tua,pi);
+  const pi=poseTua(t);pi.uang=t>=28.136&&t<29.5;pi.uangA=seg(t,28.136,28.6)*(1-seg(t,29.2,29.5));pi.hp=false;drawCached(tua,pi);
   tuaFace.visible=false;
  }else if(beat==='INTERIOR'){
-  camPose(t,[[39.752,-.15,2.0,5.25,0,1.55,.2],[47.513,.28,1.94,4.55,.18,1.56,.2],[51.317,.2,1.96,4.85,.05,1.52,.15],
-   [57.66,.05,1.9,4.65,0,1.6,.3],[67.961,0,1.95,4.9,0,1.55,.2]]);
+  camPose(t,[[30.728,-.15,2.0,5.25,0,1.55,.2],[37.501,.28,1.94,4.55,.18,1.56,.2],[39.342,.2,1.96,4.85,.05,1.52,.15],
+   [42.71,.05,1.9,4.65,0,1.6,.3],[52.72,0,1.95,4.9,0,1.55,.2]]);
   subTop='83%';subSize=66;
   setChar(dimas,interior,-.72,1.04+Math.sin(t*1.9)*.015,1.22,1.06,.12);
   drawCached(dimas,poseDimas(t));
@@ -1305,42 +1301,42 @@ window.renderFrame=function(t){
   tuaFace.visible=true; // muda juga terbaca di spion (wajah sama)
   drawCached(tuaSpion,poseTua(t));tuaFaceTex.needsUpdate=true;
  }else if(beat==='KUBURAN'&&ext){
-  camPose(t,[[67.961,-.9,1.95,9.8,.55,1.4,-.8],[69.365,-.35,1.86,9.3,.6,1.36,-.6],[72.456,-.2,1.82,9.0,.62,1.34,-.5]]);
+  camPose(t,[[52.72,-.9,1.95,9.8,.55,1.4,-.8],[53.0,-.35,1.86,9.3,.6,1.36,-.6],[55.76,-.2,1.82,9.0,.62,1.34,-.5]]);
   setChar(dimas,world,-1.32,.98+Math.sin(t*1.9)*.018,1.45,1.06,.3);
   drawCached(dimas,poseDimas(t));
   hideChar(tua); // hilang, pintu tertutup
  }else if(beat==='HP_JOK'){
-  camPose(t,[[72.456,-.1,1.95,5.6,.15,1.45,-.2],[76.721,.12,1.88,4.7,.38,1.36,-.1],
-   [80.423,.18,1.84,4.75,.4,1.34,0]]);
+  camPose(t,[[55.76,-.1,1.95,5.6,.15,1.45,-.2],[59.896,.12,1.88,4.7,.38,1.36,-.1],
+   [63.964,.18,1.84,4.75,.4,1.34,0]]);
   subTop='85%';subSize=60;
   setChar(dimas,interior,-.8,1.02+Math.sin(t*1.7)*.012,1.25,1.0,.18);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false; // spion kosong
  }else if(beat==='FOTO_RS'){
-  camPose(t,[[80.423,.18,1.84,4.75,.4,1.34,0],[87.567,.3,1.78,4.2,.45,1.34,.15]]);
+  camPose(t,[[63.964,.18,1.84,4.75,.4,1.34,0],[78.05,.3,1.78,4.2,.45,1.34,.15]]);
   subTop='87%';subSize=56;
   setChar(dimas,interior,-.78,1.0,1.28,.98,.16);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false;
  }else if(beat==='SPION_AKHIR'){
-  camPose(t,[[87.567,0,1.98,5.15,0,1.72,.6],[90.967,.08,2.14,4.35,.05,2.05,1.0]]);
+  camPose(t,[[78.05,0,1.98,5.15,0,1.72,.6],[81.45,.08,2.14,4.35,.05,2.05,1.0]]);
   subTop='85%';subSize=60;
   setChar(dimas,interior,-.72,1.02,1.22,1.05,.1);
   drawCached(dimas,poseDimas(t));
   hideChar(tua);tuaFace.visible=false; // bangku kosong di spion, gantungan berhenti
  }else{
-  camPose(t,[[90.967,.08,2.14,4.35,.05,2.05,1.0],[92.167,.08,2.14,4.35,.05,2.05,1.0]]);
+  camPose(t,[[81.45,.08,2.14,4.35,.05,2.05,1.0],[82.65,.08,2.14,4.35,.05,2.05,1.0]]);
   hideChar(dimas);hideChar(tua);tuaFace.visible=false;
  }
  // FOV punch reveal: muka sama (d16), karcis (d25), jam 00.01
- const punch=Math.max(pulse(t,47.513,48.9),pulse(t,76.721,78.1),pulse(t,85.55,86.9));
+ const punch=Math.max(pulse(t,37.501,30.4),pulse(t,59.896,61.3),pulse(t,75.4,76.8));
  camera.fov=56-7.5*punch*punch;camera.updateProjectionMatrix();
  // rim/sweep menyapu saat reveal, lalu hangat
- rimLight.intensity=26*punch+((t>80.423)?7*easeIO(seg(t,80.423,84.114)):0);
- rimLight.position.x=lerp(-3.2,3.4,seg(t,47.513,48.9))+(t>76.721?lerp(0,-5.5,seg(t,76.721,78.1)):0);
- rimLight.color.setHex(t>80.423?0xffc46b:0x9fd8ef);
+ rimLight.intensity=26*punch+((t>63.964)?7*easeIO(seg(t,63.964,74.45)):0);
+ rimLight.position.x=lerp(-3.2,3.4,seg(t,37.501,30.4))+(t>59.896?lerp(0,-5.5,seg(t,59.896,61.3)):0);
+ rimLight.color.setHex(t>63.964?0xffc46b:0x9fd8ef);
  // grade: dingin horor -> hangat pulang/hujan reda
- const warmU=easeIO(seg(t,80.423,86.5));
+ const warmU=easeIO(seg(t,63.964,76.9));
  document.getElementById('warm').style.opacity=warmU*.9;
  document.getElementById('cold').style.opacity=.16*(1-warmU)+.03;
  scene.fog.color.setHex(0x16223f).lerp(new THREE.Color(0x3a2c3a),warmU);
@@ -1353,7 +1349,7 @@ window.renderFrame=function(t){
    gg.fillStyle=v>.5?'rgba(255,255,255,.8)':'rgba(0,0,0,.8)';
    gg.fillRect(rnd(i,fr%991+7)*270,rnd(i,fr%983+13)*480,1.6,1.6);}}
  const fadeEl=document.getElementById('fade');
- let fadeU=0;[9.313,16.71,39.752,67.961,72.456,80.423,87.567].forEach(bd=>{
+ let fadeU=0;[17.75,24.833,30.728,52.72,55.76,63.964,78.05].forEach(bd=>{
   fadeU=Math.max(fadeU,1-Math.abs(t-bd)/.24);});
  fadeEl.style.opacity=clamp(fadeU,0,1)*.94;
  updateAmbience(t,ext?'ext':'in');
