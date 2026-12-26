@@ -14,7 +14,7 @@ async function openPage(){
   const page = await browser.newPage();
   await page.setViewport({width:1080,height:1920,deviceScaleFactor:1});
   page.on('pageerror',e=>console.error('PAGEERROR',e.message));
-  await page.goto('file://'+join(root,'src','scene-part3.html'),{waitUntil:'load',timeout:60000});
+  await page.goto('file://'+join(root,'src','scene-part2-v2.html'),{waitUntil:'load',timeout:60000});
   await page.waitForFunction(()=>window.renderFrame&&window.DUR,{timeout:30000});
   await page.evaluate(()=>document.fonts.ready);
   return {browser,page};
@@ -46,7 +46,7 @@ const DUR=await page.evaluate(()=>window.DUR);await browser.close();
 console.log('DUR',DUR);
 mkdirSync(join(root,'out'),{recursive:true});
 const sd=join(root,'out','stills');mkdirSync(sd,{recursive:true});
-const st=[1.8,7.4,10.2,16.4,21.0,29.0,33.0,37.2,42.0,46.2,50.2,53.5,57.5,60.5,63.8,66.2].filter(t=>t<DUR-1);
+const st=[2,9.4,13,23.2,31.5,38,48.5,56,61,65,72,77.5,81.3,87,91.5].filter(t=>t<DUR-1);
 await stills(st,sd);
 if(mode==='preview'){
   const d=join(root,'frames-preview');mkdirSync(d,{recursive:true});
@@ -63,6 +63,6 @@ if(mode==='preview'){
   await Promise.all(jobs);
   execFileSync('ffmpeg',['-y','-v','error','-framerate',String(FPS),'-i',join(d,'frame-%05d.jpg'),
     '-i',join(root,'audio','mix-final.wav'),'-t',String(DUR),'-c:v','libx264','-pix_fmt','yuv420p','-crf','18',
-    '-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',join(root,'out','part3.mp4')]);
+    '-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',join(root,'out','part2-v2.mp4')]);
 }
 console.log(`RENDER ${mode} s=${((Date.now()-t0)/1000).toFixed(1)}`);
