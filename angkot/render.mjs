@@ -81,6 +81,9 @@ if (mode === 'preview') {
     '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-shortest',
     join(root, 'out', 'preview-5s.mp4')]);
 } else {
+  const stillDir = join(root, 'out', 'stills');
+  mkdirSync(stillDir, {recursive: true});
+  await renderStills([1.5, 4.6, 7.0, 15.0, 24.0, 29.5, 33.5, 38.6, 41.5], stillDir);
   const frameDir = join(root, 'frames');
   mkdirSync(frameDir, {recursive: true});
   const chunk = Math.ceil(FRAMES / workers);

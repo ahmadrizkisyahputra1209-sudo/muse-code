@@ -277,7 +277,7 @@ function face(cx,cy,r,skin,skinHi,skinSh,expr,t,spk,old){
   // mouth + lip sync
   const my=cy+r*.52;
   if(mo>0.12){
-    const mh=r*(0.1+0.24*mo),mw=r*(expr.mouth==='o'?0.17:0.24);
+    const ms=spk==='I'?0.62:1;const mh=r*(0.1+0.24*mo)*ms,mw=r*(expr.mouth==='o'?0.17:0.24)*ms;
     ell(cx,my,mw,mh,'#5c2430',INK,6);
     ell(cx,my+mh*.45,mw*.55,mh*.4,'#c65b6e');
     if(expr.mouth==='grin')rr(cx-mw,my-mh,mw*2,mh*.55,6,'#fff');
@@ -347,7 +347,7 @@ function ibu(cx,cy,r,t,opt={}){
   if(opt.armMoney){ // arm extending money
     line(cx-r*.55,by+r*.4,opt.armMoney[0],opt.armMoney[1],r*.3,'#4a6b63');
     ell(opt.armMoney[0],opt.armMoney[1],r*.2,r*.17,'#e3c39e',INK,6);
-    money(opt.armMoney[0]-r*.15,opt.armMoney[1]-r*.55,r*1.15,-0.18);
+    money(opt.armMoney[0]-r*.2,opt.armMoney[1]-r*.62,r*1.55,-0.18);
   }
   rr(cx-r*.18,cy+r*.6,r*.36,r*.36,r*.12,'#c49a72',INK,6);
   face(cx,cy,r,'#e3c39e','#f2ddc0','#c49a72',ibuExpr(t),t,'I',true);
@@ -402,7 +402,7 @@ function phone(x,y,w,t,lit,photo){
     // bed + Dimas lying
     rr(sx+sw*.06,sy+sh*.52,sw*.88,sh*.1,14,'#7a94a8',INK,5);
     rr(sx+sw*.06,sy+sh*.44,sw*.3,sh*.1,16,'#fff',INK,4); // pillow
-    ell(sx+sw*.24,sy+sh*.47,sw*.13,sw*.15,'#f4b183',INK,6); // head
+    ell(sx+sw*.26,sy+sh*.46,sw*.17,sw*.19,'#f4b183',INK,6); // head
     g.beginPath();g.arc(sx+sw*.24,sy+sh*.44,sw*.13,Math.PI*1.05,Math.PI*1.95);
     g.fillStyle='#2a2028';g.fill(); // hair
     line(sx+sw*.18,sy+sh*.48,sx+sw*.22,sy+sh*.48,5,INK); // closed eye
@@ -425,8 +425,8 @@ function phone(x,y,w,t,lit,photo){
       rr(sx+12,sy+14-nk*0,sw-24,sh*.13,20,'#14161ee8');
       ell(sx+44,sy+14+sh*.065,20,20,'#f2762e');
       text('!',sx+44,sy+14+sh*.065,34,'#fff');
-      text('Jangan ambil',sx+78,sy+14+sh*.045,w*.105,'#fff','left');
-      text('trayek besok.',sx+78,sy+14+sh*.095,w*.105,'#ffd23f','left');
+      text('Jangan ambil',sx+78,sy+14+sh*.042,w*.125,'#fff','left');
+      text('trayek besok.',sx+78,sy+14+sh*.098,w*.125,'#ffd23f','left');
       g.restore();}
   }else{
     rr(sx,sy,sw,sh,w*.1,'#2c4a6e');
@@ -486,8 +486,8 @@ function nightStreet(t,driving,gate){
       rr(x,880+((i*53)%70),30,110,14,'#1c2748');}
     for(const gx of[625,1015]){rr(gx,600,44,510,10,'#232f57',INK,5);
       ell(gx+22,585,34,34,'#2c3a6b',INK,5);}
-    rr(610,560,460,86,16,'#e8dcc0',INK,7);
-    text('JL. KENANGA 3',840,604,54,'#38202c');
+    rr(572,560,448,86,16,'#e8dcc0',INK,7);
+    text('JL. KENANGA 3',796,604,52,'#38202c');
     for(let i=0;i<11;i++)line(650+i*38,700,650+i*38,1080,7,'#141e42');
     line(625,760,1055,760,8,'#141e42');line(625,960,1055,960,8,'#141e42');
     // gnarled tree
@@ -498,8 +498,8 @@ function nightStreet(t,driving,gate){
 }
 function halteBekas(){
   // broken pole + tilted sign + broken bench, right side
-  line(838,1120,852,560,20,'#2c3550');
-  g.save();g.translate(852,540);g.rotate(0.16);
+  line(668,1120,682,560,20,'#2c3550');
+  g.save();g.translate(682,540);g.rotate(0.16);
   rr(-150,-58,300,116,18,'#3d4a6e',INK,7);
   text('HALTE',0,-16,58,'#cfe0ff');
   text('DIBONGKAR',0,34,34,'#ff8a70');
@@ -547,7 +547,7 @@ function interiorFrame(t,opt={}){
   rr(700,1336,208,94,18,'#0a0d16','#3d465e',4);
   glow(804,1383,120,'rgba(255,95,74,A)',t<1.2?.18:.4);
   text(clock,804,1385,62,'#ff5f4a');
-  if(opt.moneyDash)money(640,1288,210,-0.1);
+  if(opt.moneyDash)money(668,1262,248,-0.1);
   // mirror
   line(540,104,540,166,14,'#10131c');
   rr(322,162,436,224,44,'#10131c');
@@ -604,14 +604,14 @@ function subtitle(t){
   lines.forEach((ln,li)=>{
     const y=1568+li*86;
     // measure
-    g.font='900 66px Nunito,Arial';
-    const widths=ln.map(w=>g.measureText(w).width+26);
+    g.font='900 62px Nunito,Arial';
+    const widths=ln.map(w=>g.measureText(w).width+40);
     let x=540-widths.reduce((a,b)=>a+b,0)/2;
     ln.forEach((w,wi)=>{
       const isAct=(idx===active);
       g.save();g.translate(x+widths[wi]/2,y);
       if(isAct)g.scale(1.13,1.13);
-      text(w,0,0,66,isAct?'#ffd23f':'#ffffff','center',11);
+      text(w,0,0,62,isAct?'#ffd23f':'#ffffff','center',11);
       g.restore();
       x+=widths[wi];idx++;
     });
