@@ -1013,7 +1013,7 @@ function poseDimasRaw(t,beat){
  if(beat==='INTERIOR'){expr=t>43.59?'takut':(t>32.05?'bingung':'senyum');
   armL=[66*D,-58*D];armR=[52*D,-72*D];
   const glance=(t%6)>4.4||t>43.59;look=glance?8:-4;tilt=glance?-.09:.03;
-  if(t>37.8&&t<40.2)armR=[52*D+Math.sin((t-37.8)*13)*9*D*Math.exp(-(t-37.8)*.55),-72*D]; // ngetuk setir gugup
+  if(t>37.8&&t<40.2)armR=[52*D+Math.sin((t-37.8)*13)*9*D*Math.exp(-(t-37.8)*.55),-72*D];} // ngetuk setir gugup
  if(beat==='KUBURAN'){expr=t<53.85?'senyum':(t<55.78?'bingung':'takut');
   armL=[104*D,-24*D];armR=[-72*D,-118*D];tilt=-.1;look=8;lean=.05;}
  if(beat==='HP_JOK'){expr='bingung';armL=[70*D,-50*D];armR=[58*D,-60*D];tilt=.08;look=7;lean=.07;}
@@ -1026,7 +1026,7 @@ function poseDimasRaw(t,beat){
   blink:blink(t,0),headY:Math.sin(t*1.9)*3.2,sway:Math.sin(t*2.1)*4,
   tasSwing:Math.sin(t*1.7)*.045+(spk?Math.sin(t*7.5)*.02:0)};}
 function poseTuaRaw(t,beat){
- const spk=lineAt(t)&&lineAt(t).spk==='I',react=reaction('O',t);
+ const spk=lineAt(t)&&lineAt(t).spk==='O',react=reaction('O',t);
  const gest=spk?Math.sin(t*5.4)*.07:0;
  let expr='datar',armL=[108*D,-16*D],armR=[72*D,-20*D],tilt=.02,look=-3,lean=0;
  if(beat==='NAIK'){armL=[96*D,-44*D];armR=[58*D,-96*D];lean=.06;}
