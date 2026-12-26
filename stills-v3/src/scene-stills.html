@@ -112,7 +112,7 @@ const texKaca=ctex(256,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);
 const texTrayek=ctex(512,160,(g,w,h)=>{g.fillStyle='#ffd23f';g.fillRect(0,0,w,h);
  g.strokeStyle='#4a2430';g.lineWidth=10;g.strokeRect(6,6,w-12,h-12);
  g.textAlign='center';g.fillStyle='#8a1f1f';g.font='900 58px Nunito,Arial';
- g.fillText('KENANGA - PASAR',w/2,68);g.fillStyle='#243c5e';g.font='900 58px Nunito,Arial';
+ g.font='900 50px Nunito,Arial';g.fillText('KENANGA-PASAR',w/2,68);g.fillStyle='#243c5e';g.font='900 58px Nunito,Arial';
  g.fillText('ANGKOT 07',w/2,128);});
 const texJok=ctex(256,256,(g,w,h)=>{g.fillStyle='#2568b8';g.fillRect(0,0,w,h);
  g.fillStyle='rgba(255,255,255,.16)';
@@ -248,7 +248,7 @@ const rain=new THREE.LineSegments(rainGeo,new THREE.LineBasicMaterial(
  {color:0xaaccee,transparent:true,opacity:.34}));
 world.add(rain);
 // bekas halte: tiang sisa + papan miring
-const halte=new THREE.Group();halte.position.set(2.62,0,0.55);world.add(halte);
+const halte=new THREE.Group();halte.position.set(2.32,0,0.55);halte.scale.setScalar(.92);world.add(halte);
 cyl(halte,.05,.06,2.5,mat(0x555c66),0,1.25,0,{rz:.05});
 const papanHalte=box(halte,1.08,.8,.06,matTex(texSign(
  [['HALTE',92,0,118],['DIBONGKAR',78,'#c22e1f',222],['sejak 2016',52,'#666',306]],
@@ -303,7 +303,7 @@ box(angkot,.86,1.62,.06,mat(0x10182e),.62,1.42,.8,{inkOp:.7}); // lubang pintu g
 const pintu=box(angkot,.8,1.56,.07,biru,1.42,1.42,.86);        // pintu geser terbuka
 box(angkot,.62,.55,.08,kacaMat,1.42,1.92,.865,{inkOp:.6});
 box(angkot,.9,.12,.3,mat(0x3a3f47),.62,.52,.92);               // tangga naik
-box(angkot,1.3,.42,.04,matTex(texTrayek),-.48,1.04,.83,{inkOp:.5}); // stiker trayek
+box(angkot,1.24,.42,.04,matTex(texTrayek),-.34,1.04,.83,{inkOp:.5}); // stiker trayek
 box(angkot,.7,.5,.3,matTex(texJok),.62,1.05,.55);              // jok terlihat di pintu
 box(angkot,.7,.62,.14,matTex(texJok),.62,1.5,.38);
 cyl(angkot,.02,.02,.3,mat(0xc9ced6),.25,1.75,.78);             // pegangan pintu
@@ -561,8 +561,8 @@ box(interior,.4,.12,.09,new THREE.MeshBasicMaterial({color:0x57e8a8}),-.22,.86,1
 [-.32,-.08].forEach(x=>sph(interior,.045,mat(0xc9ced6),x,.7,1.7));
 [-1.48,1.48].forEach(x=>{for(let i=0;i<3;i++)box(interior,.34,.045,.05,mat(0x16161e),x,.86-i*.11,1.66,{ink:false});});
 for(let i=0;i<5;i++)cyl(interior,.055,.055,.018,mat(0xffd23f),.42+(i%3)*.09,.75+Math.floor(i/3)*.03,1.78,{cast:false});
-box(interior,.4,.16,.24,mat(0x7ec3f5),1.02,.8,1.95);           // kotak tisu
-sph(interior,.09,mat(0xffffff),1.02,.94,1.95,{s:[1.2,.7,1],cast:false});
+box(interior,.4,.16,.24,mat(0x7ec3f5),.88,.8,1.95);           // kotak tisu
+sph(interior,.09,mat(0xffffff),.88,.94,1.95,{s:[1.2,.7,1],cast:false});
 cyl(interior,.07,.08,.34,mat(0x57b6e8,{transparent:true,opacity:.85}),-1.78,.9,1.95);
 cyl(interior,.035,.035,.09,mat(0xe83a26),-1.78,1.11,1.95);
 const stiker=box(interior,.34,.2,.03,matTex(texSign([['07',110,0,190],['KENANGA',52,'#243c5e',300]],'#ffd23f','#8a1f1f','#8a1f1f')),1.72,.62,1.62,{inkOp:.4});
@@ -576,7 +576,7 @@ sph(interior,.16,new THREE.MeshBasicMaterial({color:0xffc46b}),0,3.18,.2,{s:[1.4
 [-1.3,-.45,.45,1.3].forEach(x=>{cyl(interior,.014,.014,.34,mat(0x888888),x,3.05,-.7,{cast:false});
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.09,.02,10,22),mat(0xffd23f));
  ring.position.set(x,2.82,-.7);interior.add(ring);});
-const posterIn=box(interior,.5,.66,.04,matTex(texSign([['JAGA',84,0,130],['BARANG',84,'#c22e1f',232],['ANDA',64,'#243c5e',322]],'#fdf6e0','#2b2b33','#243c5e')),-1.85,2.2,-1.52,{inkOp:.5});
+const posterIn=box(interior,.46,.62,.04,matTex(texSign([['JAGA',84,0,130],['BARANG',84,'#c22e1f',232],['ANDA',64,'#243c5e',322]],'#fdf6e0','#2b2b33','#243c5e' )),-1.62,2.2,-1.52,{inkOp:.5});
 posterIn.rotation.z=.05;
 const setir=new THREE.Mesh(new THREE.TorusGeometry(.33,.045,14,36),mat(0x22222a));
 setir.position.set(-1.08,1.0,1.55);setir.rotation.x=.42;setir.castShadow=true;interior.add(setir);
