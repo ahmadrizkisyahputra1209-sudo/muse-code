@@ -9,7 +9,7 @@ canvas{display:block}
  -webkit-text-stroke:4px #20141c;text-shadow:0 4px 0 #20141c,0 8px 18px rgba(0,0,0,.55)}
 #sub .act{color:#ffd23f}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 92% 80% at 50% 42%,transparent 58%,rgba(5,8,24,.42) 100%)}
-#part2{position:absolute;left:30px;right:30px;top:90.5%;text-align:center;font-family:Nunito,sans-serif;
+#part2{position:absolute;left:30px;right:30px;top:87.5%;text-align:center;font-family:Nunito,sans-serif;
  font-weight:900;font-size:50px;color:#ffd23f;pointer-events:none;opacity:0;
  -webkit-text-stroke:4px #20141c;text-shadow:0 4px 0 #20141c,0 8px 18px rgba(0,0,0,.6)}
 #black{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
@@ -22,33 +22,35 @@ canvas{display:block}
 // ===== Part3 Angkot Terakhir 23.59 — Penumpang Terakhir (penutup seri) — basis stills v3 (nilai 82), animasi hidup =====
 // INTEGRATOR: DUR/TIMING sudah audio final (timing-v2.json). Format baris:
 // {spk:'D'|'I', text:'...', start:detik, end:detik}. TIMING kosong = DEMO_TIMING pratinjau.
-const DUR=67.97; // audio final Part2
-const TIMING=[ // src/timing-part2.json, 25 baris
- {spk:'D',text:"Setoran kurang... satu putaran lagi.",start:0.4,end:3.289},
- {spk:'D',text:"Semalem cuma penumpang iseng, kan?",start:3.739,end:6.344},
- {spk:'O',text:"Masih ada yang nunggu.",start:6.224,end:7.562},
- {spk:'D',text:"Eh, naik Pak, pelan-pelan ya.",start:8.012,end:10.579},
- {spk:'O',text:"Hujannya awet ya.",start:11.029,end:12.624},
- {spk:'D',text:"Turun mana, Pak?",start:13.024,end:13.892},
- {spk:'O',text:"Jalan Kenanga tiga.",start:14.342,end:16.213},
- {spk:'D',text:"Kenanga tiga lagi? Bisa kok.",start:16.693,end:19.159},
- {spk:'O',text:"Nih, ongkosnya.",start:19.579,end:20.834},
- {spk:'D',text:"Uang lama lagi...",start:21.334,end:22.766},
- {spk:'O',text:"Laku. Di sini laku.",start:23.216,end:25.065},
- {spk:'D',text:"Sering naik trayek ini, Pak?",start:25.515,end:27.561},
- {spk:'O',text:"Dulu. Tiap malam.",start:28.041,end:29.574},
- {spk:'D',text:"Hehe, aku juga capek, Pak—",start:29.994,end:32.199},
- {spk:'O',text:"Kopi sachetmu masih di laci, kan?",start:32.049,end:34.301},
- {spk:'D',text:"Lah? Bapak tahu dari mana—",start:34.751,end:36.931},
- {spk:'O',text:"Kamu ngetuk setir kalau gugup. Tiga kali.",start:37.511,end:40.498},
- {spk:'D',text:"Bentar... muka Bapak kok—",start:41.148,end:42.893},
- {spk:'O',text:"Besok jangan ambil trayek ini.",start:43.593,end:45.948},
- {spk:'D',text:"Kenapa? Besok—",start:46.368,end:48.016},
- {spk:'O',text:"Berhenti jam segini lagi, kamu nggak pulang.",start:48.536,end:51.647},
- {spk:'O',text:"Udah sampai.",start:52.547,end:53.374},
- {spk:'D',text:"Pak— loh?!",start:53.854,end:55.084},
- {spk:'D',text:"Pintunya belum kebuka...",start:55.784,end:57.859},
- {spk:'D',text:"Ini kunci... angkotku?",start:60.859,end:63.367}];
+const DUR=68.723; // audio final Part3
+const TIMING=[ // src/timing-part3.json, 27 baris
+ {spk:'D',text:"Katanya libur... setoran belum nutup.",start:0.32,end:3.36},
+ {spk:'D',text:"Satu putaran. Habis itu pulang.",start:3.68,end:6.404},
+ {spk:'Y',text:"Bang, ini angkot ke mana?",start:6.284,end:8.488},
+ {spk:'D',text:"Eh, naik dulu, pelan-pelan ya.",start:8.808,end:11.563},
+ {spk:'Y',text:"Hujannya awet ya, Bang.",start:11.883,end:13.788},
+ {spk:'D',text:"Turun mana, Dek?",start:14.108,end:15.23},
+ {spk:'Y',text:"Jalan Kenanga tiga.",start:15.55,end:17.311},
+ {spk:'D',text:"Kenanga tiga lagi? Bisa kok.",start:17.651,end:19.979},
+ {spk:'Y',text:"Nih, ongkosnya, Bang.",start:20.299,end:21.73},
+ {spk:'D',text:"Uang lama lagi...",start:22.09,end:23.515},
+ {spk:'Y',text:"Laku kan, Bang?",start:23.835,end:24.954},
+ {spk:'D',text:"Hehe... di sini laku.",start:25.274,end:27.572},
+ {spk:'Y',text:"Aku pengen jadi sopir juga.",start:27.912,end:30.149},
+ {spk:'D',text:"Hah? Kenapa pengen—",start:30.469,end:32.349},
+ {spk:'Y',text:"Biar bisa pulang tiap malam.",start:32.199,end:34.086},
+ {spk:'D',text:"Bentar... muka kamu kok—",start:34.406,end:36.232},
+ {spk:'Y',text:"Mirip siapa, Bang?",start:36.552,end:37.829},
+ {spk:'D',text:"Dengerin. Suatu hari nanti—",start:38.149,end:40.275},
+ {spk:'D',text:"Jangan ambil trayek malam ini.",start:40.595,end:43.179},
+ {spk:'Y',text:"Lah, kenapa, Bang?",start:43.499,end:44.757},
+ {spk:'D',text:"Jangan berhenti jam segini. Janji?",start:45.117,end:47.624},
+ {spk:'Y',text:"Udah sampai, Bang.",start:48.324,end:49.346},
+ {spk:'D',text:"Dek— loh?!",start:49.686,end:50.902},
+ {spk:'D',text:"Pintunya belum kebuka...",start:51.602,end:53.451},
+ {spk:'D',text:"Ini karcis... ada fotoku?",start:55.851,end:58.463},
+ {spk:'D',text:"Udah. Malam ini kita pulang.",start:58.783,end:61.256},
+ {spk:'D',text:"Jamnya... jalan lagi.",start:62.156,end:64.123}];
 // ===== Still gate v2 Angkot Terakhir 23.59 — gaya bean-head v5 =====
 // Dunia 3D toon gang malam + rig bean-head canvas billboard proporsi v5
 // (kepala besar ellipse, outline tebal #4a2430, badan kapsul, shading lembut).
@@ -159,7 +161,7 @@ const texHPpulang=ctex(420,760,(g,w,h)=>{ // layar HP berubah: foto Dimas tersen
  g.fillStyle='rgba(16,20,38,.94)';g.strokeStyle='#ffd23f';g.lineWidth=6;
  g.beginPath();g.roundRect(26,26,368,128,30);g.fill();g.stroke();
  g.fillStyle='#ffd23f';g.textAlign='left';g.font='900 34px Nunito,Arial';
- g.fillText('00.01',52,74);
+ g.fillText('PESAN MASUK',52,74);
  g.fillStyle='#ffffff';g.font='900 36px Nunito,Arial';
  g.fillText('Sampai rumah.',48,120);
  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;
