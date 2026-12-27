@@ -13,8 +13,8 @@ canvas{display:block}
  font-weight:900;font-size:50px;color:#ffd23f;pointer-events:none;opacity:0;
  -webkit-text-stroke:4px #20141c;text-shadow:0 4px 0 #20141c,0 8px 18px rgba(0,0,0,.6)}
 #black{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
-#grain{position:absolute;inset:0;pointer-events:none;opacity:.055;mix-blend-mode:overlay;background-repeat:repeat}
-#grade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(38,78,160,.55),rgba(16,34,84,.7));mix-blend-mode:overlay}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-repeat:repeat}
+#grade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(38,78,160,.34),rgba(16,34,84,.44))}
 #sub{transform-origin:50% 50%}
 #fade{position:absolute;inset:0;background:#05070f;pointer-events:none;opacity:0}
 </style>
@@ -54,7 +54,7 @@ const TIMING=[ // 21 frasa narasi + 2 dialog kunci
 const W=1080,H=1920,INK=0x4a2430;
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(W,H);renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
@@ -196,7 +196,7 @@ sph(scene,1.32,new THREE.MeshBasicMaterial({color:0x16264e,fog:false}),9.15,11.8
 scene.add(new THREE.HemisphereLight(0x5a74b8,0x2a2036,0.85));
 const moonLight=new THREE.DirectionalLight(0x9fc0f2,1.15);
 moonLight.position.set(7,11,4);moonLight.castShadow=true;
-moonLight.shadow.mapSize.set(2048,2048);
+moonLight.shadow.mapSize.set(1024,1024);
 Object.assign(moonLight.shadow.camera,{left:-10,right:10,top:10,bottom:-10,far:42});
 moonLight.shadow.bias=-0.0004;scene.add(moonLight);
 const lampLight=new THREE.PointLight(0xffa53a,60,17,1.8);
@@ -1205,7 +1205,7 @@ window.renderFrame=function(t){
  if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
  document.getElementById('vig').style.opacity=(.72+.28*reveal).toFixed(3);
  document.getElementById('grade').style.opacity=(.55*reveal).toFixed(3);
- const gi=Math.floor(t*24)%8;
+ const gi=Math.floor(t*8)%8;
  if(gi!==window._gi){window._gi=gi;
   document.getElementById('grain').style.backgroundImage=`url(${grainTiles[gi]})`;}
  updateAmbience(t,ext?'ext':'in');
