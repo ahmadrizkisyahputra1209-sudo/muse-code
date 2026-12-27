@@ -47,7 +47,7 @@ console.log('DUR',DUR);
 mkdirSync(join(root,'out'),{recursive:true});
 const sd=join(root,'out','stills');mkdirSync(sd,{recursive:true});
 const st=[2,14,19,23,26,29.5,35,38.2,45,50,54,57,61,65,69,72.5,76,79.8].filter(t=>t<DUR-1);
-await stills(st,sd);
+if(mode!=='half2')await stills(st,sd);
 if(mode==='preview'){
   const d=join(root,'frames-preview');mkdirSync(d,{recursive:true});
   await chunk(0,FPS*8,d);
@@ -56,13 +56,21 @@ if(mode==='preview'){
     '-preset','medium','-c:a','aac','-b:a','160k',join(root,'out','preview-8s.mp4')]);
 }else{
   const FRAMES=Math.round(FPS*DUR), d=join(root,'frames');mkdirSync(d,{recursive:true});
-  const cs=Math.ceil(FRAMES/workers), jobs=[];
-  for(let w=0;w<workers;w++){const a=w*cs,b=Math.min(FRAMES,a+cs);if(a>=b)break;
+  const HALF=Math.ceil(FRAMES/2);
+  const R0=mode==='half2'?HALF:0, R1=mode==='half1'?HALF:FRAMES;
+  const cs=Math.ceil((R1-R0)/workers), jobs=[];
+  for(let w=0;w<workers;w++){const a=R0+w*cs,b=Math.min(R1,a+cs);if(a>=b)break;
     jobs.push(new Promise((res,rej)=>{const p=spawn(process.execPath,[fileURLToPath(import.meta.url),'chunk',String(a),String(b)],{stdio:'inherit'});
       p.on('exit',c=>c===0?res():rej(new Error('chunk '+c)));}));}
   await Promise.all(jobs);
-  execFileSync('ffmpeg',['-y','-v','error','-framerate',String(FPS),'-i',join(d,'frame-%05d.jpg'),
-    '-i',join(root,'audio','mix-final.wav'),'-t',String(DUR),'-c:v','libx264','-pix_fmt','yuv420p','-crf','18',
-    '-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',join(root,'out','part3-v2.mp4')]);
+  if(mode==='half1'||mode==='half2'){
+    execFileSync('ffmpeg',['-y','-v','error','-framerate',String(FPS),'-start_number',String(R0),
+      '-i',join(d,'frame-%05d.jpg'),'-frames:v',String(R1-R0),'-c:v','libx264','-pix_fmt','yuv420p',
+      '-crf','18','-preset','medium','-an',join(root,'out',`part3-v2-${mode}.mp4`)]);
+  }else{
+    execFileSync('ffmpeg',['-y','-v','error','-framerate',String(FPS),'-i',join(d,'frame-%05d.jpg'),
+      '-i',join(root,'audio','mix-final.wav'),'-t',String(DUR),'-c:v','libx264','-pix_fmt','yuv420p','-crf','18',
+      '-preset','medium','-c:a','aac','-b:a','160k','-movflags','+faststart',join(root,'out','part3-v2.mp4')]);
+  }
 }
 console.log(`RENDER ${mode} s=${((Date.now()-t0)/1000).toFixed(1)}`);
